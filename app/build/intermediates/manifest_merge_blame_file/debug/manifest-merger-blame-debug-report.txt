@@ -1,0 +1,263 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.menuapp.owner"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:5:5-66
+11-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+12-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:6:5-79
+12-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:6:22-77
+13    <uses-permission
+13-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:7:5-107
+14        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+14-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:7:22-78
+15        android:maxSdkVersion="28" />
+15-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:7:79-105
+16    <uses-permission android:name="android.permission.CAMERA" />
+16-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:8:5-64
+16-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:8:22-62
+17
+18    <queries>
+18-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:9:5-19:15
+19
+20        <!-- Query Camera Packages -->
+21        <intent>
+21-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:12:9-14:18
+22            <action android:name="android.media.action.IMAGE_CAPTURE" />
+22-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:13:13-73
+22-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:13:21-70
+23        </intent>
+24        <!-- Query Open Document -->
+25        <intent>
+25-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:16:9-18:18
+26            <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
+26-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:17:13-79
+26-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:17:21-76
+27        </intent>
+28    </queries>
+29
+30    <permission
+30-->[androidx.core:core:1.12.0] C:\Users\siddh\.gradle\caches\transforms-4\f564a74fb07294fa8db2f1bd6f3a8776\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+31        android:name="com.menuapp.owner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+31-->[androidx.core:core:1.12.0] C:\Users\siddh\.gradle\caches\transforms-4\f564a74fb07294fa8db2f1bd6f3a8776\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+32        android:protectionLevel="signature" />
+32-->[androidx.core:core:1.12.0] C:\Users\siddh\.gradle\caches\transforms-4\f564a74fb07294fa8db2f1bd6f3a8776\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+33
+34    <uses-permission android:name="com.menuapp.owner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Don't require camera, as this requires a rear camera. This allows it to work on the Nexus 7 -->
+34-->[androidx.core:core:1.12.0] C:\Users\siddh\.gradle\caches\transforms-4\f564a74fb07294fa8db2f1bd6f3a8776\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+34-->[androidx.core:core:1.12.0] C:\Users\siddh\.gradle\caches\transforms-4\f564a74fb07294fa8db2f1bd6f3a8776\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+35    <uses-feature
+35-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:25:5-27:36
+36        android:name="android.hardware.camera"
+36-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:26:9-47
+37        android:required="false" />
+37-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:27:9-33
+38    <uses-feature
+38-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:28:5-30:36
+39        android:name="android.hardware.camera.front"
+39-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:29:9-53
+40        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+40-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:30:9-33
+41    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+42    <uses-feature
+42-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:33:5-35:36
+43        android:name="android.hardware.camera.autofocus"
+43-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:34:9-57
+44        android:required="false" />
+44-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:35:9-33
+45    <uses-feature
+45-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:36:5-38:36
+46        android:name="android.hardware.camera.flash"
+46-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:37:9-53
+47        android:required="false" />
+47-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:38:9-33
+48    <uses-feature
+48-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:39:5-41:36
+49        android:name="android.hardware.screen.landscape"
+49-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:40:9-57
+50        android:required="false" />
+50-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:41:9-33
+51    <uses-feature
+51-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:42:5-44:36
+52        android:name="android.hardware.wifi"
+52-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:43:9-45
+53        android:required="false" />
+53-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:44:9-33
+54
+55    <application
+55-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:10:5-28:19
+56        android:allowBackup="true"
+56-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:11:9-35
+57        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+57-->[androidx.core:core:1.12.0] C:\Users\siddh\.gradle\caches\transforms-4\f564a74fb07294fa8db2f1bd6f3a8776\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+58        android:debuggable="true"
+59        android:extractNativeLibs="false"
+60        android:icon="@mipmap/ic_launcher"
+60-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:12:9-43
+61        android:label="@string/app_name"
+61-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:13:9-41
+62        android:networkSecurityConfig="@xml/network_security_config"
+62-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:17:9-69
+63        android:roundIcon="@mipmap/ic_launcher_round"
+63-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:14:9-54
+64        android:supportsRtl="true"
+64-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:15:9-35
+65        android:testOnly="true"
+66        android:theme="@style/Theme.MenuAppOwner" >
+66-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:16:9-50
+67        <activity
+67-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:19:9-27:20
+68            android:name="com.menuapp.owner.ui.MainActivity"
+68-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:20:13-44
+69            android:exported="true"
+69-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:21:13-36
+70            android:windowSoftInputMode="adjustResize" >
+70-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:22:13-55
+71            <intent-filter>
+71-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:23:13-26:29
+72                <action android:name="android.intent.action.MAIN" />
+72-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:24:17-68
+72-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:24:25-66
+73
+74                <category android:name="android.intent.category.LAUNCHER" />
+74-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:25:17-76
+74-->C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:25:27-74
+75            </intent-filter>
+76        </activity>
+77        <activity
+77-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:22:9-25:68
+78            android:name="com.github.dhaval2404.imagepicker.ImagePickerActivity"
+78-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:23:13-81
+79            android:screenOrientation="unspecified"
+79-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:24:13-52
+80            android:theme="@style/Theme.Transparent.ImagePicker" />
+80-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:25:13-65
+81        <activity
+81-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:26:9-29:72
+82            android:name="com.yalantis.ucrop.UCropActivity"
+82-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:27:13-60
+83            android:screenOrientation="portrait"
+83-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:28:13-49
+84            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+84-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:29:13-69
+85
+86        <provider
+86-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:31:9-39:20
+87            android:name="com.github.dhaval2404.imagepicker.ImagePickerFileProvider"
+87-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:32:13-85
+88            android:authorities="com.menuapp.owner.imagepicker.provider"
+88-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:33:13-72
+89            android:exported="false"
+89-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:34:13-37
+90            android:grantUriPermissions="true" >
+90-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:35:13-47
+91            <meta-data
+91-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:36:13-38:71
+92                android:name="android.support.FILE_PROVIDER_PATHS"
+92-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:37:17-67
+93                android:resource="@xml/image_picker_provider_paths" />
+93-->[com.github.dhaval2404:imagepicker:2.1] C:\Users\siddh\.gradle\caches\transforms-4\7b4e4246da5251743ef1afa89dd11db0\transformed\jetified-imagepicker-2.1\AndroidManifest.xml:38:17-68
+94        </provider>
+95        <provider
+95-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+96            android:name="androidx.startup.InitializationProvider"
+96-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+97            android:authorities="com.menuapp.owner.androidx-startup"
+97-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+98            android:exported="false" >
+98-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+99            <meta-data
+99-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+100                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+100-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+101                android:value="androidx.startup" />
+101-->[androidx.emoji2:emoji2:1.2.0] C:\Users\siddh\.gradle\caches\transforms-4\fb0e0aac2b972dc7f37da0c39eaa16f3\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+102            <meta-data
+102-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\siddh\.gradle\caches\transforms-4\48306742954d6840422af2fd7929f67e\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+103                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+103-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\siddh\.gradle\caches\transforms-4\48306742954d6840422af2fd7929f67e\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+104                android:value="androidx.startup" />
+104-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\siddh\.gradle\caches\transforms-4\48306742954d6840422af2fd7929f67e\transformed\jetified-lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+105            <meta-data
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+106                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+107                android:value="androidx.startup" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+108        </provider>
+109
+110        <uses-library
+110-->[androidx.window:window:1.0.0] C:\Users\siddh\.gradle\caches\transforms-4\6985985b0a57d19e35777188987b225c\transformed\jetified-window-1.0.0\AndroidManifest.xml:25:9-27:40
+111            android:name="androidx.window.extensions"
+111-->[androidx.window:window:1.0.0] C:\Users\siddh\.gradle\caches\transforms-4\6985985b0a57d19e35777188987b225c\transformed\jetified-window-1.0.0\AndroidManifest.xml:26:13-54
+112            android:required="false" />
+112-->[androidx.window:window:1.0.0] C:\Users\siddh\.gradle\caches\transforms-4\6985985b0a57d19e35777188987b225c\transformed\jetified-window-1.0.0\AndroidManifest.xml:27:13-37
+113        <uses-library
+113-->[androidx.window:window:1.0.0] C:\Users\siddh\.gradle\caches\transforms-4\6985985b0a57d19e35777188987b225c\transformed\jetified-window-1.0.0\AndroidManifest.xml:28:9-30:40
+114            android:name="androidx.window.sidecar"
+114-->[androidx.window:window:1.0.0] C:\Users\siddh\.gradle\caches\transforms-4\6985985b0a57d19e35777188987b225c\transformed\jetified-window-1.0.0\AndroidManifest.xml:29:13-51
+115            android:required="false" />
+115-->[androidx.window:window:1.0.0] C:\Users\siddh\.gradle\caches\transforms-4\6985985b0a57d19e35777188987b225c\transformed\jetified-window-1.0.0\AndroidManifest.xml:30:13-37
+116
+117        <receiver
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+118            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+118-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+119            android:directBootAware="false"
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+120            android:enabled="true"
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+121            android:exported="true"
+121-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+122            android:permission="android.permission.DUMP" >
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+123            <intent-filter>
+123-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+124                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+124-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+124-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+125            </intent-filter>
+126            <intent-filter>
+126-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+127                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+127-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+127-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+128            </intent-filter>
+129            <intent-filter>
+129-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+130                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+130-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+130-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+131            </intent-filter>
+132            <intent-filter>
+132-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+133                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+133-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+133-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\siddh\.gradle\caches\transforms-4\3f39443cfb049bf670ba3a4de552d007\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+134            </intent-filter>
+135        </receiver>
+136
+137        <activity
+137-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:47:9-53:63
+138            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+138-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:48:13-74
+139            android:clearTaskOnLaunch="true"
+139-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:49:13-45
+140            android:screenOrientation="sensorLandscape"
+140-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:50:13-56
+141            android:stateNotNeeded="true"
+141-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:51:13-42
+142            android:theme="@style/zxing_CaptureTheme"
+142-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:52:13-54
+143            android:windowSoftInputMode="stateAlwaysHidden" />
+143-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\siddh\.gradle\caches\transforms-4\f035336f498922748b852f6050e9d4ea\transformed\jetified-zxing-android-embedded-4.3.0\AndroidManifest.xml:53:13-60
+144    </application>
+145
+146</manifest>

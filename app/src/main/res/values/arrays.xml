@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="spice_levels">
+        <item>Mild</item>
+        <item>Medium</item>
+        <item>Hot</item>
+        <item>Extra Hot</item>
+    </string-array>
+</resources>

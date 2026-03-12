@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/gray_50">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="16dp" android:gravity="center_vertical"
+        android:background="@color/white">
+        <ImageButton android:id="@+id/btn_back" android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_back" android:background="@drawable/bg_icon_btn" android:layout_marginEnd="12dp"/>
+        <TextView android:id="@+id/tv_name" android:text="Item Detail" android:textSize="20sp"
+            android:textStyle="bold" android:textColor="@color/gray_900"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <Button android:id="@+id/btn_edit" android:text="Edit" android:layout_width="wrap_content"
+            android:layout_height="36dp" android:backgroundTint="@color/red_primary"
+            android:textColor="@color/white" android:textSize="13sp"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <ImageView android:id="@+id/iv_image" android:layout_width="match_parent" android:layout_height="200dp"
+                android:scaleType="centerCrop" android:background="@drawable/bg_image_placeholder"
+                android:layout_marginBottom="16dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp" android:layout_marginBottom="12dp">
+                <TextView android:text="Category" android:textSize="11sp" android:textColor="@color/gray_400"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tv_category" android:text="—" android:textSize="14sp"
+                    android:textColor="@color/red_primary" android:textStyle="bold" android:layout_marginBottom="10dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:text="Price" android:textSize="12sp" android:textColor="@color/gray_400"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tv_price" android:text="₹0" android:textSize="22sp"
+                    android:textStyle="bold" android:textColor="@color/gray_900" android:layout_marginBottom="10dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:text="Description" android:textSize="12sp" android:textColor="@color/gray_400"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tv_description" android:text="—" android:textSize="14sp"
+                    android:textColor="@color/gray_700" android:lineSpacingExtra="2dp" android:layout_marginBottom="10dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="6dp">
+                    <TextView android:text="Prep Time: " android:textSize="13sp" android:textColor="@color/gray_500"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:id="@+id/tv_prep_time" android:textSize="13sp" android:textStyle="bold"
+                        android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+                    <TextView android:text="Spice: " android:textSize="13sp" android:textColor="@color/gray_500"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:id="@+id/tv_spice_level" android:textSize="13sp" android:textStyle="bold"
+                        android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <TextView android:text="Tags" android:textSize="12sp" android:textColor="@color/gray_400"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tv_tags" android:text="—" android:textSize="13sp"
+                    android:textColor="@color/gray_700" android:layout_marginBottom="8dp"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tv_availability" android:text="Available ✓"
+                    android:textSize="14sp" android:textStyle="bold" android:textColor="#1B5E20"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

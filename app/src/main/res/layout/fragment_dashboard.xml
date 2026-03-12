@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/white">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <!-- Header -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:padding="20dp" android:gravity="center_vertical"
+                android:background="@color/white">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tv_owner_name" android:text="Welcome, Owner"
+                        android:textSize="13sp" android:textColor="@color/gray_400"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:id="@+id/tv_restaurant_name" android:text="My Restaurant"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/gray_900"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <ImageButton android:id="@+id/btn_notifications" android:layout_width="40dp" android:layout_height="40dp"
+                    android:src="@drawable/ic_notifications" android:background="@drawable/bg_icon_btn"
+                    android:layout_marginEnd="8dp"/>
+                <de.hdodenhof.circleimageview.CircleImageView android:id="@+id/iv_profile"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:src="@drawable/ic_person"/>
+            </LinearLayout>
+
+            <!-- Stats Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:padding="12dp" android:gravity="center">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_stat_card" android:padding="12dp" android:layout_margin="4dp">
+                    <TextView android:id="@+id/tv_total_orders" android:text="0"
+                        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/red_primary"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Today's Orders" android:textSize="11sp" android:textColor="@color/gray_500"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_stat_card" android:padding="12dp" android:layout_margin="4dp">
+                    <TextView android:id="@+id/tv_revenue" android:text="₹0"
+                        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/red_primary"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Revenue" android:textSize="11sp" android:textColor="@color/gray_500"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_stat_card" android:padding="12dp" android:layout_margin="4dp">
+                    <TextView android:id="@+id/tv_active_orders" android:text="0"
+                        android:textSize="24sp" android:textStyle="bold" android:textColor="@color/red_primary"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Active" android:textSize="11sp" android:textColor="@color/gray_500"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Progress -->
+            <ProgressBar android:id="@+id/progress_bar" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="center"
+                android:indeterminateTint="@color/red_primary" android:visibility="gone"/>
+
+            <!-- Trending -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="@drawable/bg_trending" android:padding="14dp" android:layout_margin="16dp">
+                <TextView android:text="🔥 Trending: " android:textSize="13sp" android:textColor="@color/gray_700"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tv_trending_dish" android:text="Loading..."
+                    android:textSize="14sp" android:textStyle="bold" android:textColor="@color/red_primary"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- Quick Actions Grid -->
+            <TextView android:text="Quick Actions" android:textSize="17sp" android:textStyle="bold"
+                android:textColor="@color/gray_900" android:paddingHorizontal="16dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+            <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:columnCount="2" android:padding="8dp">
+                <!-- Card Menu -->
+                <LinearLayout android:id="@+id/card_menu" android:layout_width="0dp" android:layout_height="110dp"
+                    android:layout_columnWeight="1" android:layout_margin="8dp"
+                    android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_dash_card_red" android:padding="12dp">
+                    <TextView android:text="🍛" android:textSize="28sp" android:textAlignment="center"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Menu" android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Manage items" android:textSize="10sp"
+                        android:textColor="#B3FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <!-- Card Orders -->
+                <LinearLayout android:id="@+id/card_orders" android:layout_width="0dp" android:layout_height="110dp"
+                    android:layout_columnWeight="1" android:layout_margin="8dp"
+                    android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_dash_card_white" android:padding="12dp">
+                    <TextView android:text="📋" android:textSize="28sp" android:textAlignment="center"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Orders" android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="View live orders" android:textSize="10sp"
+                        android:textColor="@color/gray_500" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <!-- Card QR -->
+                <LinearLayout android:id="@+id/card_qr" android:layout_width="0dp" android:layout_height="110dp"
+                    android:layout_columnWeight="1" android:layout_margin="8dp"
+                    android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_dash_card_white" android:padding="12dp">
+                    <TextView android:text="📱" android:textSize="28sp" android:textAlignment="center"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="QR Code" android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Generate &amp; share" android:textSize="10sp"
+                        android:textColor="@color/gray_500" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <!-- Card Analytics -->
+                <LinearLayout android:id="@+id/card_analytics" android:layout_width="0dp" android:layout_height="110dp"
+                    android:layout_columnWeight="1" android:layout_margin="8dp"
+                    android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_dash_card_red" android:padding="12dp">
+                    <TextView android:text="📊" android:textSize="28sp" android:textAlignment="center"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Analytics" android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Sales &amp; trends" android:textSize="10sp"
+                        android:textColor="#B3FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <!-- Card AI -->
+                <LinearLayout android:id="@+id/card_ai" android:layout_width="0dp" android:layout_height="110dp"
+                    android:layout_columnWeight="1" android:layout_margin="8dp"
+                    android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_dash_card_white" android:padding="12dp">
+                    <TextView android:text="✨" android:textSize="28sp" android:textAlignment="center"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="AI Insights" android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Smart tips" android:textSize="10sp"
+                        android:textColor="@color/gray_500" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <!-- Card Settings -->
+                <LinearLayout android:id="@+id/card_settings" android:layout_width="0dp" android:layout_height="110dp"
+                    android:layout_columnWeight="1" android:layout_margin="8dp"
+                    android:orientation="vertical" android:gravity="center"
+                    android:background="@drawable/bg_dash_card_white" android:padding="12dp">
+                    <TextView android:text="⚙️" android:textSize="28sp" android:textAlignment="center"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Settings" android:textSize="14sp" android:textStyle="bold"
+                        android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <TextView android:text="Manage account" android:textSize="10sp"
+                        android:textColor="@color/gray_500" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </GridLayout>
+            <View android:layout_width="match_parent" android:layout_height="24dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MenuApp Owner</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Create Account</string>
+    <string name="btn_logout">Logout</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_name">Full Name</string>
+    <string name="label_phone">Phone Number</string>
+    <string name="label_restaurant_name">Restaurant Name</string>
+    <string name="label_address">Address</string>
+    <string name="error_fill_fields">Please fill in all required fields</string>
+    <string name="error_network">Network error. Please check your connection.</string>
+    <string name="error_invalid_credentials">Invalid email or password</string>
+    <string name="status_received">Received</string>
+    <string name="status_preparing">Preparing</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_served">Served</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+</resources>

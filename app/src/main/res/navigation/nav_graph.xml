@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/splashFragment">
+
+    <fragment android:id="@+id/splashFragment" android:name="com.menuapp.owner.ui.auth.SplashFragment" android:label="Splash">
+        <action android:id="@+id/action_splash_to_welcome" app:destination="@id/welcomeFragment" app:popUpTo="@id/splashFragment" app:popUpToInclusive="true"/>
+        <action android:id="@+id/action_splash_to_dashboard" app:destination="@id/dashboardFragment" app:popUpTo="@id/splashFragment" app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment android:id="@+id/welcomeFragment" android:name="com.menuapp.owner.ui.auth.WelcomeFragment" android:label="Welcome">
+        <action android:id="@+id/action_welcome_to_login" app:destination="@id/loginFragment"/>
+        <action android:id="@+id/action_welcome_to_registerStep1" app:destination="@id/registerStep1Fragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/loginFragment" android:name="com.menuapp.owner.ui.auth.LoginFragment" android:label="Login">
+        <action android:id="@+id/action_login_to_dashboard" app:destination="@id/dashboardFragment" app:popUpTo="@id/welcomeFragment" app:popUpToInclusive="true"/>
+        <action android:id="@+id/action_login_to_forgotPassword" app:destination="@id/forgotPasswordFragment"/>
+        <action android:id="@+id/action_login_to_registerStep1" app:destination="@id/registerStep1Fragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/forgotPasswordFragment" android:name="com.menuapp.owner.ui.auth.ForgotPasswordFragment" android:label="Forgot Password"/>
+
+    <fragment android:id="@+id/registerStep1Fragment" android:name="com.menuapp.owner.ui.auth.RegisterStep1Fragment" android:label="Register Step 1">
+        <action android:id="@+id/action_registerStep1_to_registerStep2" app:destination="@id/registerStep2Fragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/registerStep2Fragment" android:name="com.menuapp.owner.ui.auth.RegisterStep2Fragment" android:label="Register Step 2">
+        <action android:id="@+id/action_registerStep2_to_registerStep3" app:destination="@id/registerStep3Fragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/registerStep3Fragment" android:name="com.menuapp.owner.ui.auth.RegisterStep3Fragment" android:label="Register Step 3">
+        <action android:id="@+id/action_registerStep3_to_accountSuccess" app:destination="@id/accountSuccessFragment" app:popUpTo="@id/welcomeFragment" app:popUpToInclusive="false"/>
+    </fragment>
+
+    <fragment android:id="@+id/accountSuccessFragment" android:name="com.menuapp.owner.ui.auth.AccountSuccessFragment" android:label="Account Created">
+        <action android:id="@+id/action_accountSuccess_to_dashboard" app:destination="@id/dashboardFragment" app:popUpTo="@id/welcomeFragment" app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- Dashboard + all owner screens -->
+    <fragment android:id="@+id/dashboardFragment" android:name="com.menuapp.owner.ui.dashboard.DashboardFragment" android:label="Dashboard">
+        <action android:id="@+id/action_dashboard_to_profile" app:destination="@id/restaurantProfileFragment"/>
+        <action android:id="@+id/action_dashboard_to_menuList" app:destination="@id/menuListFragment"/>
+        <action android:id="@+id/action_dashboard_to_ordersList" app:destination="@id/ordersListFragment"/>
+        <action android:id="@+id/action_dashboard_to_generateQr" app:destination="@id/generateQRFragment"/>
+        <action android:id="@+id/action_dashboard_to_salesAnalytics" app:destination="@id/salesAnalyticsFragment"/>
+        <action android:id="@+id/action_dashboard_to_aiRecommendations" app:destination="@id/aiRecommendationsFragment"/>
+        <!-- Bell icon → Notifications PAGE (not settings) -->
+        <action android:id="@+id/action_dashboard_to_notifications" app:destination="@id/notificationsFragment"/>
+        <action android:id="@+id/action_dashboard_to_settings" app:destination="@id/settingsFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/restaurantProfileFragment" android:name="com.menuapp.owner.ui.dashboard.RestaurantProfileFragment" android:label="Profile">
+        <action android:id="@+id/action_profile_to_editRestaurant" app:destination="@id/editRestaurantFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/editRestaurantFragment" android:name="com.menuapp.owner.ui.dashboard.EditRestaurantFragment" android:label="Edit Profile"/>
+
+    <fragment android:id="@+id/menuListFragment" android:name="com.menuapp.owner.ui.dashboard.MenuListFragment" android:label="Menu">
+        <action android:id="@+id/action_menuList_to_addMenuItem" app:destination="@id/addMenuItemFragment"/>
+        <action android:id="@+id/action_menuList_to_createCategory" app:destination="@id/createCategoryFragment"/>
+        <action android:id="@+id/action_menuList_to_menuItemDetail" app:destination="@id/menuItemDetailFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/createCategoryFragment" android:name="com.menuapp.owner.ui.dashboard.CreateCategoryFragment" android:label="Add Category"/>
+
+    <fragment android:id="@+id/addMenuItemFragment" android:name="com.menuapp.owner.ui.dashboard.AddMenuItemFragment" android:label="Add Item">
+        <argument android:name="item_id" app:argType="integer" android:defaultValue="-1"/>
+    </fragment>
+
+    <fragment android:id="@+id/menuItemDetailFragment" android:name="com.menuapp.owner.ui.dashboard.MenuItemDetailFragment" android:label="Item Detail">
+        <argument android:name="item_id" app:argType="integer" android:defaultValue="0"/>
+        <action android:id="@+id/action_menuItemDetail_to_addMenuItem" app:destination="@id/addMenuItemFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/ordersListFragment" android:name="com.menuapp.owner.ui.dashboard.OrdersListFragment" android:label="Orders">
+        <action android:id="@+id/action_ordersList_to_orderDetail" app:destination="@id/orderDetailFragment"/>
+        <action android:id="@+id/action_ordersList_to_orderHistory" app:destination="@id/orderHistoryFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/orderDetailFragment" android:name="com.menuapp.owner.ui.dashboard.OrderDetailFragment" android:label="Order Detail">
+        <argument android:name="order_id" app:argType="integer" android:defaultValue="0"/>
+    </fragment>
+
+    <fragment android:id="@+id/orderHistoryFragment" android:name="com.menuapp.owner.ui.dashboard.OrderHistoryFragment" android:label="Order History"/>
+
+    <fragment android:id="@+id/generateQRFragment" android:name="com.menuapp.owner.ui.dashboard.GenerateQRFragment" android:label="Generate QR"/>
+
+    <fragment android:id="@+id/salesAnalyticsFragment" android:name="com.menuapp.owner.ui.dashboard.SalesAnalyticsFragment" android:label="Sales Analytics">
+        <action android:id="@+id/action_salesAnalytics_to_popularDishes" app:destination="@id/popularDishesFragment"/>
+        <action android:id="@+id/action_salesAnalytics_to_peakHours" app:destination="@id/peakHoursFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/popularDishesFragment" android:name="com.menuapp.owner.ui.dashboard.PopularDishesFragment" android:label="Popular Dishes"/>
+    <fragment android:id="@+id/peakHoursFragment" android:name="com.menuapp.owner.ui.dashboard.PeakHoursFragment" android:label="Peak Hours"/>
+    <fragment android:id="@+id/aiRecommendationsFragment" android:name="com.menuapp.owner.ui.dashboard.AIRecommendationsFragment" android:label="AI Insights"/>
+
+    <fragment android:id="@+id/settingsFragment" android:name="com.menuapp.owner.ui.dashboard.SettingsFragment" android:label="Settings">
+        <action android:id="@+id/action_settings_to_profile" app:destination="@id/restaurantProfileFragment"/>
+        <action android:id="@+id/action_settings_to_changePassword" app:destination="@id/changePasswordFragment"/>
+        <action android:id="@+id/action_settings_to_notifications" app:destination="@id/notificationSettingsFragment"/>
+        <action android:id="@+id/action_settings_to_generateQr" app:destination="@id/generateQRFragment"/>
+        <action android:id="@+id/action_settings_to_welcome" app:destination="@id/welcomeFragment" app:popUpTo="@id/dashboardFragment" app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment android:id="@+id/changePasswordFragment" android:name="com.menuapp.owner.ui.dashboard.ChangePasswordFragment" android:label="Change Password"/>
+
+    <!-- Notification SETTINGS page (accessible from Settings menu only) -->
+    <fragment android:id="@+id/notificationSettingsFragment" android:name="com.menuapp.owner.ui.dashboard.NotificationSettingsFragment" android:label="Notification Settings"/>
+
+    <!-- Notifications PAGE (accessible from bell icon on Dashboard) -->
+    <fragment android:id="@+id/notificationsFragment" android:name="com.menuapp.owner.ui.dashboard.NotificationsFragment" android:label="Notifications"/>
+
+</navigation>
