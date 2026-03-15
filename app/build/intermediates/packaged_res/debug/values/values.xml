@@ -14,6 +14,7 @@
     <color name="gray_500">#6B7280</color>
     <color name="gray_700">#374151</color>
     <color name="gray_900">#111827</color>
+    <color name="green_success">#4CAF50</color>
     <color name="orange_accent">#FF6D00</color>
     <color name="red_dark">#B71C1C</color>
     <color name="red_light">#FFEBEE</color>
@@ -78,5 +79,12 @@
         <item name="android:colorBackground">@color/gray_50</item>
         <item name="android:statusBarColor">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="colorOnSurface">@color/gray_900</item>
+        <item name="colorOnSurfaceVariant">@color/gray_700</item>
+        <item name="colorSurfaceVariant">@color/gray_100</item>
+        <item name="colorOutline">@color/gray_400</item>
+        <item name="colorError">#B00020</item>
+        <item name="colorPrimaryContainer">@color/red_light</item>
+        <item name="colorOnPrimaryContainer">@color/red_dark</item>
     </style>
 </resources>

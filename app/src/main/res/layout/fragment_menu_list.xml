@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@color/gray_50">
     <!-- Header -->
@@ -16,6 +17,16 @@
             android:backgroundTint="@color/gray_100" android:textColor="@color/gray_700"
             android:textSize="12sp" android:padding="4dp" android:layout_marginEnd="4dp"/>
     </LinearLayout>
+    
+    <!-- Category Filter Chips -->
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:paddingHorizontal="16dp" android:paddingBottom="8dp"
+        android:background="@color/white">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/cg_categories"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:singleSelection="true" app:selectionRequired="true"/>
+    </HorizontalScrollView>
+    
     <ProgressBar android:id="@+id/progress_bar" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_gravity="center" android:indeterminateTint="@color/red_primary" android:visibility="gone"/>
     <TextView android:id="@+id/tv_empty_menu" android:text="No menu items yet. Add your first item!"
@@ -27,6 +38,5 @@
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_item" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:src="@drawable/ic_add" app:backgroundTint="@color/red_primary"
-        android:layout_gravity="bottom|end" android:layout_margin="16dp"
-        xmlns:app="http://schemas.android.com/apk/res-auto"/>
+        android:layout_gravity="bottom|end" android:layout_margin="16dp"/>
 </LinearLayout>

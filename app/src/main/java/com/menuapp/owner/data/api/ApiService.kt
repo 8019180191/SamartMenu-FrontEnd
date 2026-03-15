@@ -69,7 +69,10 @@ interface ApiService {
 
     // ─── MENU ITEMS ─────────────────────────
     @GET("api/menu-items/")
-    suspend fun getMenuItems(@Header("Authorization") token: String): Response<List<MenuItem>>
+    suspend fun getMenuItems(
+        @Header("Authorization") token: String,
+        @Query("category") categoryId: Int? = null
+    ): Response<List<MenuItem>>
 
     @Multipart
     @POST("api/menu-items/")

@@ -62,7 +62,9 @@
         <action android:id="@+id/action_menuList_to_menuItemDetail" app:destination="@id/menuItemDetailFragment"/>
     </fragment>
 
-    <fragment android:id="@+id/createCategoryFragment" android:name="com.menuapp.owner.ui.dashboard.CreateCategoryFragment" android:label="Add Category"/>
+    <fragment android:id="@+id/createCategoryFragment" android:name="com.menuapp.owner.ui.dashboard.CreateCategoryFragment" android:label="Add Category">
+        <argument android:name="category_id" app:argType="integer" android:defaultValue="-1"/>
+    </fragment>
 
     <fragment android:id="@+id/addMenuItemFragment" android:name="com.menuapp.owner.ui.dashboard.AddMenuItemFragment" android:label="Add Item">
         <argument android:name="item_id" app:argType="integer" android:defaultValue="-1"/>

@@ -9,6 +9,13 @@
         <item name="android:colorBackground">@color/gray_50</item>
         <item name="android:statusBarColor">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="colorOnSurface">@color/gray_900</item>
+        <item name="colorOnSurfaceVariant">@color/gray_700</item>
+        <item name="colorSurfaceVariant">@color/gray_100</item>
+        <item name="colorOutline">@color/gray_400</item>
+        <item name="colorError">#B00020</item>
+        <item name="colorPrimaryContainer">@color/red_light</item>
+        <item name="colorOnPrimaryContainer">@color/red_dark</item>
     </style>
 
     <style name="PrimaryButton">

@@ -59,6 +59,46 @@ class DashboardFragment : Fragment() {
         b.btnNotifications.setOnClickListener { findNavController().navigate(R.id.action_dashboard_to_notifications) }
 
         loadStats(repo)
+        setupStatusToggle(repo)
+    }
+
+    private fun setupStatusToggle(repo: AppRepository) {
+        lifecycleScope.launch {
+            try {
+                val resp = repo.getRestaurant()
+                if (resp.isSuccessful && resp.body() != null) {
+                    val isOpen = resp.body()!!.isOpen
+                    b.switchRestaurantStatus.isChecked = isOpen
+                    updateStatusUI(isOpen)
+                }
+            } catch (e: Exception) {}
+        }
+
+        b.switchRestaurantStatus.setOnCheckedChangeListener { _, isChecked ->
+            lifecycleScope.launch {
+                try {
+                    val resp = repo.updateRestaurant(mapOf("is_open" to isChecked.toString()))
+                    if (resp.isSuccessful) {
+                        updateStatusUI(isChecked)
+                        val msg = if (isChecked) "Restaurant is now LIVE" else "Restaurant is now CLOSED"
+                        Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                    } else {
+                        b.switchRestaurantStatus.isChecked = !isChecked // Revert
+                        Toast.makeText(requireContext(), "Failed to update status", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    b.switchRestaurantStatus.isChecked = !isChecked // Revert
+                    Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun updateStatusUI(isOpen: Boolean) {
+        b.tvStatusLabel.text = if (isOpen) "Restaurant is LIVE" else "Restaurant is CLOSED"
+        b.tvStatusLabel.setTextColor(
+            resources.getColor(if (isOpen) R.color.green_success else R.color.red_primary, null)
+        )
     }
 
     private fun loadStats(repo: AppRepository) {
@@ -72,9 +112,11 @@ class DashboardFragment : Fragment() {
                     b.tvRevenue.text = "₹${String.format("%.0f", stats.revenueToday)}"
                     b.tvActiveOrders.text = stats.activeOrders.toString()
                     b.tvTrendingDish.text = stats.trendingDish
+                } else {
+                    Toast.makeText(requireContext(), "Stats Error: ${resp.code()}", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                // Defaults shown on network error
+                Toast.makeText(requireContext(), "Network Error: ${e.message}", Toast.LENGTH_SHORT).show()
             } finally {
                 b.progressBar.visibility = View.GONE
             }
@@ -90,6 +132,7 @@ class MenuListFragment : Fragment() {
     private val b get() = _b!!
     private val repo by lazy { AppRepository(requireContext()) }
     private var allItems = listOf<MenuItem>()
+    private var selectedCategoryId: Int? = null
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
         FragmentMenuListBinding.inflate(i, c, false).also { _b = it }.root
@@ -100,7 +143,52 @@ class MenuListFragment : Fragment() {
         b.fabAddItem.setOnClickListener { findNavController().navigate(R.id.action_menuList_to_addMenuItem) }
         b.btnAddCategory.setOnClickListener { findNavController().navigate(R.id.action_menuList_to_createCategory) }
         b.rvMenuItems.layoutManager = LinearLayoutManager(requireContext())
+        loadCategories()
         loadData()
+    }
+
+    private fun loadCategories() {
+        lifecycleScope.launch {
+            try {
+                val resp = repo.getCategories()
+                if (resp.isSuccessful) {
+                    val categories = resp.body() ?: emptyList()
+                    b.cgCategories.removeAllViews()
+                    
+                    // Add "All" chip
+                    val allChip = com.google.android.material.chip.Chip(requireContext()).apply {
+                        text = "All"; isCheckable = true; isChecked = selectedCategoryId == null
+                        setOnCheckedChangeListener { _, checked -> 
+                            if (checked && selectedCategoryId != null) { 
+                                selectedCategoryId = null
+                                loadData() 
+                            } 
+                        }
+                    }
+                    b.cgCategories.addView(allChip)
+
+                    categories.forEach { cat ->
+                        val chip = com.google.android.material.chip.Chip(requireContext()).apply {
+                            text = cat.name; isCheckable = true; isChecked = selectedCategoryId == cat.id
+                            setOnCheckedChangeListener { _, checked -> 
+                                if (checked && selectedCategoryId != cat.id) { 
+                                    selectedCategoryId = cat.id
+                                    loadData() 
+                                } 
+                            }
+                            setOnLongClickListener {
+                                findNavController().navigate(
+                                    R.id.action_menuList_to_createCategory,
+                                    Bundle().apply { putInt("category_id", cat.id) }
+                                )
+                                true
+                            }
+                        }
+                        b.cgCategories.addView(chip)
+                    }
+                }
+            } catch (e: Exception) {}
+        }
     }
 
     override fun onResume() { super.onResume(); loadData() }
@@ -109,7 +197,7 @@ class MenuListFragment : Fragment() {
         b.progressBar.visibility = View.VISIBLE
         lifecycleScope.launch {
             try {
-                val itemsResp = repo.getMenuItems()
+                val itemsResp = repo.getMenuItems(selectedCategoryId)
                 if (itemsResp.isSuccessful) {
                     allItems = itemsResp.body() ?: emptyList()
                     renderItems(allItems)
@@ -132,8 +220,34 @@ class MenuListFragment : Fragment() {
                     Bundle().apply { putInt("item_id", item.id) }
                 )
             },
-            onToggle = { item -> toggleItem(item) }
+            onToggle = { item -> toggleItem(item) },
+            onDelete = { item -> confirmDelete(item) }
         )
+    }
+
+    private fun confirmDelete(item: MenuItem) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete Item")
+            .setMessage("Are you sure you want to delete \"${item.name}\"?")
+            .setPositiveButton("Delete") { _, _ -> deleteItem(item) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun deleteItem(item: MenuItem) {
+        lifecycleScope.launch {
+            try {
+                val resp = repo.deleteMenuItem(item.id)
+                if (resp.isSuccessful) {
+                    Toast.makeText(requireContext(), "Item deleted", Toast.LENGTH_SHORT).show()
+                    loadData()
+                } else {
+                    Toast.makeText(requireContext(), "Failed to delete", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun toggleItem(item: MenuItem) {
@@ -155,7 +269,8 @@ class MenuListFragment : Fragment() {
 class MenuItemsAdapter(
     private val items: List<MenuItem>,
     private val onItemClick: (MenuItem) -> Unit,
-    private val onToggle: (MenuItem) -> Unit
+    private val onToggle: (MenuItem) -> Unit,
+    private val onDelete: (MenuItem) -> Unit
 ) : RecyclerView.Adapter<MenuItemsAdapter.VH>() {
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
@@ -164,6 +279,7 @@ class MenuItemsAdapter(
         val tvCategory: TextView = view.findViewById(R.id.tv_item_category)
         val switchAvailable: Switch = view.findViewById(R.id.switch_available)
         val ivImage: ImageView = view.findViewById(R.id.iv_item_image)
+        val btnDelete: View = view.findViewById(R.id.btn_delete)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH =
@@ -179,6 +295,7 @@ class MenuItemsAdapter(
         holder.switchAvailable.isChecked = item.isAvailable
         holder.itemView.setOnClickListener { onItemClick(item) }
         holder.switchAvailable.setOnCheckedChangeListener { _, _ -> onToggle(item) }
+        holder.btnDelete.setOnClickListener { onDelete(item) }
         val imageUrl = item.displayImage.ifEmpty { item.imageUrl }
         if (imageUrl.isNotEmpty()) {
             Glide.with(holder.itemView.context).load(imageUrl)
@@ -193,15 +310,23 @@ class MenuItemsAdapter(
 class CreateCategoryFragment : Fragment() {
     private var _b: FragmentCreateCategoryBinding? = null
     private val b get() = _b!!
+    private val repo by lazy { AppRepository(requireContext()) }
     private val icons = listOf("🍽️","🥗","🍛","🍖","🍹","🍰","🫓","🍿","🍜","🥤","☕","🍕")
+    private var categoryId: Int = -1
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
         FragmentCreateCategoryBinding.inflate(i, c, false).also { _b = it }.root
 
     override fun onViewCreated(v: View, s: Bundle?) {
         super.onViewCreated(v, s)
-        val repo = AppRepository(requireContext())
+        categoryId = arguments?.getInt("category_id") ?: -1
         b.btnBack.setOnClickListener { findNavController().navigateUp() }
+
+        if (categoryId != -1) {
+            b.tvTitle.text = "Edit Category"
+            b.btnCreate.text = "Update Category"
+            loadCategoryData()
+        }
 
         var selectedIcon = "🍽️"
         icons.forEachIndexed { idx, icon ->
@@ -218,23 +343,51 @@ class CreateCategoryFragment : Fragment() {
                 Toast.makeText(requireContext(), "Enter category name", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            b.btnCreate.isEnabled = false; b.btnCreate.text = "Creating..."
+            b.btnCreate.isEnabled = false; b.btnCreate.text = if (categoryId == -1) "Creating..." else "Updating..."
             lifecycleScope.launch {
                 try {
-                    val resp = repo.createCategory(name, selectedIcon)
+                    val resp = if (categoryId == -1) {
+                        repo.createCategory(name, selectedIcon)
+                    } else {
+                        repo.updateCategory(categoryId, name, selectedIcon)
+                    }
                     if (resp.isSuccessful) {
-                        NotificationHelper.save(requireContext(), "📂", "Category Created", "New category \"$name\" added")
-                        Toast.makeText(requireContext(), "Category created!", Toast.LENGTH_SHORT).show()
+                        val action = if (categoryId == -1) "Created" else "Updated"
+                        NotificationHelper.save(requireContext(), "📂", "Category $action", "Category \"$name\" $action successfully")
+                        Toast.makeText(requireContext(), "Category $action!", Toast.LENGTH_SHORT).show()
                         findNavController().navigateUp()
                     } else {
                         Toast.makeText(requireContext(), "Failed: ${resp.errorBody()?.string()}", Toast.LENGTH_SHORT).show()
                     }
                 } catch (e: Exception) {
                     Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-                } finally { b.btnCreate.isEnabled = true; b.btnCreate.text = "Create Category" }
+                } finally {
+                    b.btnCreate.isEnabled = true
+                    b.btnCreate.text = if (categoryId == -1) "Create Category" else "Update Category"
+                }
             }
         }
     }
+
+    private fun loadCategoryData() {
+        lifecycleScope.launch {
+            try {
+                val resp = repo.getCategories()
+                if (resp.isSuccessful) {
+                    val cat = resp.body()?.find { it.id == categoryId }
+                    cat?.let {
+                        b.etCategoryName.setText(it.name)
+                        // Select icon chip logic could be added here
+                        val iconIndex = icons.indexOf(it.icon)
+                        if (iconIndex != -1) {
+                            (b.chipGroupIcons.getChildAt(iconIndex) as? com.google.android.material.chip.Chip)?.isChecked = true
+                        }
+                    }
+                }
+            } catch (e: Exception) {}
+        }
+    }
+
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 }
 
@@ -297,6 +450,11 @@ class AddMenuItemFragment : Fragment() {
                         b.etPrepTime.setText(item.prepTime)
                         b.etTags.setText(item.tags.joinToString(", "))
                         b.switchAvailable.isChecked = item.isAvailable
+
+                        b.spinnerCategory.postDelayed({
+                            val idx = categories.indexOfFirst { it.id == item.category }
+                            if (idx >= 0) b.spinnerCategory.setSelection(idx)
+                        }, 600)
                         val img = item.displayImage.ifEmpty { item.imageUrl }
                         if (img.isNotEmpty()) {
                             Glide.with(requireContext()).load(img).into(b.ivItemPreview)
@@ -333,9 +491,15 @@ class AddMenuItemFragment : Fragment() {
             b.btnSave.isEnabled = false; b.btnSave.text = "Saving..."
             lifecycleScope.launch {
                 try {
-                    val resp = repo.createMenuItem(
-                        name, desc, price, catId, "", prepTime, spice, tags, isAvailable, imageFile
-                    )
+                    val resp = if (editItemId != null) {
+                        repo.updateMenuItem(
+                            editItemId, name, desc, price, catId, "", prepTime, spice, tags, isAvailable, imageFile
+                        )
+                    } else {
+                        repo.createMenuItem(
+                            name, desc, price, catId, "", prepTime, spice, tags, isAvailable, imageFile
+                        )
+                    }
                     if (resp.isSuccessful) {
                         NotificationHelper.save(requireContext(), "🍽️", "Menu Updated", "Item \"$name\" added to menu")
                         Toast.makeText(requireContext(), "✅ Item saved!", Toast.LENGTH_SHORT).show()

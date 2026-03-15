@@ -1504,6 +1504,7 @@ color gray_50
 color gray_500
 color gray_700
 color gray_900
+color green_success
 color highlighted_text_material_dark
 color highlighted_text_material_light
 color m3_appbar_overlay_color
@@ -3171,6 +3172,7 @@ drawable ic_call_decline
 drawable ic_call_decline_low
 drawable ic_clear_black_24
 drawable ic_clock_black_24dp
+drawable ic_delete
 drawable ic_food_placeholder
 drawable ic_home
 drawable ic_keyboard_black_24dp
@@ -3429,6 +3431,7 @@ id btn_clear_all
 id btn_copy_url
 id btn_create
 id btn_create_account
+id btn_delete
 id btn_edit
 id btn_get_started
 id btn_go_to_dashboard
@@ -3463,6 +3466,7 @@ id centerCrop
 id centerInside
 id center_horizontal
 id center_vertical
+id cg_categories
 id chain
 id chain2
 id chains
@@ -3884,6 +3888,7 @@ id swipe_refresh
 id switch_available
 id switch_daily_summary
 id switch_new_order
+id switch_restaurant_status
 id switch_status_update
 id tabMode
 id tag_accessibility_actions
@@ -3971,6 +3976,7 @@ id tv_revenue
 id tv_sign_up
 id tv_spice_level
 id tv_status
+id tv_status_label
 id tv_table
 id tv_table_count
 id tv_tags

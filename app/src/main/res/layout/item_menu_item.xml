@@ -19,6 +19,9 @@
             android:textSize="15sp" android:textStyle="bold" android:textColor="@color/gray_900"
             android:layout_width="wrap_content" android:layout_height="wrap_content"/>
     </LinearLayout>
+    <ImageButton android:id="@+id/btn_delete" android:layout_width="32dp" android:layout_height="32dp"
+        android:src="@drawable/ic_delete" android:background="@drawable/bg_icon_btn"
+        android:layout_marginEnd="8dp" android:padding="6dp" android:scaleType="fitCenter"/>
     <Switch android:id="@+id/switch_available" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:thumbTint="@color/red_primary" android:trackTint="@color/red_light"/>
 </LinearLayout>

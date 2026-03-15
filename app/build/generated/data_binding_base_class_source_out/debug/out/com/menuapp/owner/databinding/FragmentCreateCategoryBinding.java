@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ScrollView;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
@@ -34,14 +35,18 @@ public final class FragmentCreateCategoryBinding implements ViewBinding {
   @NonNull
   public final EditText etCategoryName;
 
+  @NonNull
+  public final TextView tvTitle;
+
   private FragmentCreateCategoryBinding(@NonNull ScrollView rootView, @NonNull ImageButton btnBack,
       @NonNull Button btnCreate, @NonNull ChipGroup chipGroupIcons,
-      @NonNull EditText etCategoryName) {
+      @NonNull EditText etCategoryName, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnCreate = btnCreate;
     this.chipGroupIcons = chipGroupIcons;
     this.etCategoryName = etCategoryName;
+    this.tvTitle = tvTitle;
   }
 
   @Override
@@ -95,8 +100,14 @@ public final class FragmentCreateCategoryBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_title;
+      TextView tvTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tvTitle == null) {
+        break missingId;
+      }
+
       return new FragmentCreateCategoryBinding((ScrollView) rootView, btnBack, btnCreate,
-          chipGroupIcons, etCategoryName);
+          chipGroupIcons, etCategoryName, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

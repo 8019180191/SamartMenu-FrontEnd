@@ -14,6 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.menuapp.owner.R;
 import java.lang.NullPointerException;
@@ -31,6 +32,9 @@ public final class FragmentMenuListBinding implements ViewBinding {
   public final ImageButton btnBack;
 
   @NonNull
+  public final ChipGroup cgCategories;
+
+  @NonNull
   public final FloatingActionButton fabAddItem;
 
   @NonNull
@@ -43,12 +47,13 @@ public final class FragmentMenuListBinding implements ViewBinding {
   public final TextView tvEmptyMenu;
 
   private FragmentMenuListBinding(@NonNull LinearLayout rootView, @NonNull Button btnAddCategory,
-      @NonNull ImageButton btnBack, @NonNull FloatingActionButton fabAddItem,
-      @NonNull ProgressBar progressBar, @NonNull RecyclerView rvMenuItems,
-      @NonNull TextView tvEmptyMenu) {
+      @NonNull ImageButton btnBack, @NonNull ChipGroup cgCategories,
+      @NonNull FloatingActionButton fabAddItem, @NonNull ProgressBar progressBar,
+      @NonNull RecyclerView rvMenuItems, @NonNull TextView tvEmptyMenu) {
     this.rootView = rootView;
     this.btnAddCategory = btnAddCategory;
     this.btnBack = btnBack;
+    this.cgCategories = cgCategories;
     this.fabAddItem = fabAddItem;
     this.progressBar = progressBar;
     this.rvMenuItems = rvMenuItems;
@@ -94,6 +99,12 @@ public final class FragmentMenuListBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.cg_categories;
+      ChipGroup cgCategories = ViewBindings.findChildViewById(rootView, id);
+      if (cgCategories == null) {
+        break missingId;
+      }
+
       id = R.id.fab_add_item;
       FloatingActionButton fabAddItem = ViewBindings.findChildViewById(rootView, id);
       if (fabAddItem == null) {
@@ -119,7 +130,7 @@ public final class FragmentMenuListBinding implements ViewBinding {
       }
 
       return new FragmentMenuListBinding((LinearLayout) rootView, btnAddCategory, btnBack,
-          fabAddItem, progressBar, rvMenuItems, tvEmptyMenu);
+          cgCategories, fabAddItem, progressBar, rvMenuItems, tvEmptyMenu);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

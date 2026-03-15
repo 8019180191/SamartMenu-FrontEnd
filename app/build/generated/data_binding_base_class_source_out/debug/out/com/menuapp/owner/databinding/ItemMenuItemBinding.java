@@ -4,6 +4,7 @@ package com.menuapp.owner.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
@@ -22,6 +23,9 @@ public final class ItemMenuItemBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final ImageButton btnDelete;
+
+  @NonNull
   public final ImageView ivItemImage;
 
   @NonNull
@@ -36,10 +40,12 @@ public final class ItemMenuItemBinding implements ViewBinding {
   @NonNull
   public final TextView tvItemPrice;
 
-  private ItemMenuItemBinding(@NonNull LinearLayout rootView, @NonNull ImageView ivItemImage,
-      @NonNull Switch switchAvailable, @NonNull TextView tvItemCategory,
-      @NonNull TextView tvItemName, @NonNull TextView tvItemPrice) {
+  private ItemMenuItemBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnDelete,
+      @NonNull ImageView ivItemImage, @NonNull Switch switchAvailable,
+      @NonNull TextView tvItemCategory, @NonNull TextView tvItemName,
+      @NonNull TextView tvItemPrice) {
     this.rootView = rootView;
+    this.btnDelete = btnDelete;
     this.ivItemImage = ivItemImage;
     this.switchAvailable = switchAvailable;
     this.tvItemCategory = tvItemCategory;
@@ -74,6 +80,12 @@ public final class ItemMenuItemBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_delete;
+      ImageButton btnDelete = ViewBindings.findChildViewById(rootView, id);
+      if (btnDelete == null) {
+        break missingId;
+      }
+
       id = R.id.iv_item_image;
       ImageView ivItemImage = ViewBindings.findChildViewById(rootView, id);
       if (ivItemImage == null) {
@@ -104,8 +116,8 @@ public final class ItemMenuItemBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemMenuItemBinding((LinearLayout) rootView, ivItemImage, switchAvailable,
-          tvItemCategory, tvItemName, tvItemPrice);
+      return new ItemMenuItemBinding((LinearLayout) rootView, btnDelete, ivItemImage,
+          switchAvailable, tvItemCategory, tvItemName, tvItemPrice);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

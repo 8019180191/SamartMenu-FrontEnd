@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -12,8 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import com.menuapp.owner.R;
-import de.hdodenhof.circleimageview.CircleImageView;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -44,10 +45,13 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final LinearLayout cardSettings;
 
   @NonNull
-  public final CircleImageView ivProfile;
+  public final ImageView ivProfile;
 
   @NonNull
   public final ProgressBar progressBar;
+
+  @NonNull
+  public final MaterialSwitch switchRestaurantStatus;
 
   @NonNull
   public final TextView tvActiveOrders;
@@ -62,6 +66,9 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final TextView tvRevenue;
 
   @NonNull
+  public final TextView tvStatusLabel;
+
+  @NonNull
   public final TextView tvTotalOrders;
 
   @NonNull
@@ -71,10 +78,11 @@ public final class FragmentDashboardBinding implements ViewBinding {
       @NonNull ImageButton btnNotifications, @NonNull LinearLayout cardAi,
       @NonNull LinearLayout cardAnalytics, @NonNull LinearLayout cardMenu,
       @NonNull LinearLayout cardOrders, @NonNull LinearLayout cardQr,
-      @NonNull LinearLayout cardSettings, @NonNull CircleImageView ivProfile,
-      @NonNull ProgressBar progressBar, @NonNull TextView tvActiveOrders,
-      @NonNull TextView tvOwnerName, @NonNull TextView tvRestaurantName,
-      @NonNull TextView tvRevenue, @NonNull TextView tvTotalOrders,
+      @NonNull LinearLayout cardSettings, @NonNull ImageView ivProfile,
+      @NonNull ProgressBar progressBar, @NonNull MaterialSwitch switchRestaurantStatus,
+      @NonNull TextView tvActiveOrders, @NonNull TextView tvOwnerName,
+      @NonNull TextView tvRestaurantName, @NonNull TextView tvRevenue,
+      @NonNull TextView tvStatusLabel, @NonNull TextView tvTotalOrders,
       @NonNull TextView tvTrendingDish) {
     this.rootView = rootView;
     this.btnNotifications = btnNotifications;
@@ -86,10 +94,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
     this.cardSettings = cardSettings;
     this.ivProfile = ivProfile;
     this.progressBar = progressBar;
+    this.switchRestaurantStatus = switchRestaurantStatus;
     this.tvActiveOrders = tvActiveOrders;
     this.tvOwnerName = tvOwnerName;
     this.tvRestaurantName = tvRestaurantName;
     this.tvRevenue = tvRevenue;
+    this.tvStatusLabel = tvStatusLabel;
     this.tvTotalOrders = tvTotalOrders;
     this.tvTrendingDish = tvTrendingDish;
   }
@@ -164,7 +174,7 @@ public final class FragmentDashboardBinding implements ViewBinding {
       }
 
       id = R.id.iv_profile;
-      CircleImageView ivProfile = ViewBindings.findChildViewById(rootView, id);
+      ImageView ivProfile = ViewBindings.findChildViewById(rootView, id);
       if (ivProfile == null) {
         break missingId;
       }
@@ -172,6 +182,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
       id = R.id.progress_bar;
       ProgressBar progressBar = ViewBindings.findChildViewById(rootView, id);
       if (progressBar == null) {
+        break missingId;
+      }
+
+      id = R.id.switch_restaurant_status;
+      MaterialSwitch switchRestaurantStatus = ViewBindings.findChildViewById(rootView, id);
+      if (switchRestaurantStatus == null) {
         break missingId;
       }
 
@@ -199,6 +215,12 @@ public final class FragmentDashboardBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_status_label;
+      TextView tvStatusLabel = ViewBindings.findChildViewById(rootView, id);
+      if (tvStatusLabel == null) {
+        break missingId;
+      }
+
       id = R.id.tv_total_orders;
       TextView tvTotalOrders = ViewBindings.findChildViewById(rootView, id);
       if (tvTotalOrders == null) {
@@ -213,7 +235,8 @@ public final class FragmentDashboardBinding implements ViewBinding {
 
       return new FragmentDashboardBinding((LinearLayout) rootView, btnNotifications, cardAi,
           cardAnalytics, cardMenu, cardOrders, cardQr, cardSettings, ivProfile, progressBar,
-          tvActiveOrders, tvOwnerName, tvRestaurantName, tvRevenue, tvTotalOrders, tvTrendingDish);
+          switchRestaurantStatus, tvActiveOrders, tvOwnerName, tvRestaurantName, tvRevenue,
+          tvStatusLabel, tvTotalOrders, tvTrendingDish);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

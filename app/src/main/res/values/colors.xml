@@ -23,4 +23,6 @@
     <color name="status_served_text">#1B5E20</color>
     <color name="status_completed_bg">#E8F5E9</color>
     <color name="status_cancelled_bg">#FFEBEE</color>
+    <color name="green_success">#4CAF50</color>
+
 </resources>

@@ -77,10 +77,12 @@ class AppRepository(private val context: Context) {
     suspend fun getCategories(): Response<List<MenuCategory>> = api.getCategories(getAuthHeader())
     suspend fun createCategory(name: String, icon: String): Response<MenuCategory> =
         api.createCategory(getAuthHeader(), CreateCategoryRequest(name, icon))
+    suspend fun updateCategory(id: Int, name: String, icon: String): Response<MenuCategory> =
+        api.updateCategory(getAuthHeader(), id, CreateCategoryRequest(name, icon))
     suspend fun deleteCategory(id: Int): Response<Unit> = api.deleteCategory(getAuthHeader(), id)
 
     // ─── MENU ITEMS ───────────────────────────
-    suspend fun getMenuItems(): Response<List<MenuItem>> = api.getMenuItems(getAuthHeader())
+    suspend fun getMenuItems(categoryId: Int? = null): Response<List<MenuItem>> = api.getMenuItems(getAuthHeader(), categoryId)
 
     suspend fun createMenuItem(
         name: String, description: String, price: String, categoryId: Int?,
@@ -109,6 +111,30 @@ class AppRepository(private val context: Context) {
     suspend fun getMenuItem(id: Int): Response<MenuItem> = api.getMenuItem(getAuthHeader(), id)
     suspend fun deleteMenuItem(id: Int): Response<Unit> = api.deleteMenuItem(getAuthHeader(), id)
     suspend fun toggleMenuItem(id: Int): Response<Map<String, Any>> = api.toggleMenuItem(getAuthHeader(), id)
+
+    suspend fun updateMenuItem(
+        id: Int, name: String, description: String, price: String, categoryId: Int?,
+        imageUrl: String, prepTime: String, spiceLevel: String, tags: String, isAvailable: Boolean,
+        imageFile: File? = null
+    ): Response<MenuItem> {
+        val fields = mutableMapOf<String, RequestBody>()
+        fun str(v: String) = v.toRequestBody("text/plain".toMediaType())
+        fields["name"] = str(name)
+        fields["description"] = str(description)
+        fields["price"] = str(price)
+        fields["image_url"] = str(imageUrl)
+        fields["prep_time"] = str(prepTime)
+        fields["spice_level"] = str(spiceLevel)
+        fields["tags"] = str(tags)
+        fields["is_available"] = str(if (isAvailable) "true" else "false")
+        categoryId?.let { fields["category"] = str(it.toString()) }
+
+        val imagePart = imageFile?.let {
+            val reqFile = it.asRequestBody("image/*".toMediaType())
+            MultipartBody.Part.createFormData("image", it.name, reqFile)
+        }
+        return api.updateMenuItem(getAuthHeader(), id, fields, imagePart)
+    }
 
     // ─── ORDERS ───────────────────────────────
     suspend fun getOrders(): Response<List<Order>> = api.getOrders(getAuthHeader())

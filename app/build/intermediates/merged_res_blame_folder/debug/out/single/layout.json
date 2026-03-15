@@ -1,130 +1,134 @@
 [
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_edit_restaurant.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_edit_restaurant.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_menu_item_detail.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_menu_item_detail.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_add_menu_item.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_add_menu_item.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_popular_dishes.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_popular_dishes.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_peak_hours.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_peak_hours.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_welcome.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_welcome.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_notifications.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_notifications.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_order_history.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_order_history.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_order_history.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_order_history.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\item_notification.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_notification.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_account_success.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_account_success.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_ai_recommendations.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_ai_recommendations.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_create_category.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_create_category.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_settings.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_settings.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/item_notification.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/item_notification.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_notification_settings.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_notification_settings.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/activity_main.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/activity_main.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_notifications.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_notifications.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_orders_list.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_orders_list.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\item_order.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_order.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_menu_item_detail.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_menu_item_detail.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_splash.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_splash.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_sales_analytics.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_sales_analytics.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_register_step3.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step3.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_change_password.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_change_password.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_menu_list.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_menu_list.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_forgot_password.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_forgot_password.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\item_menu_item.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_menu_item.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_register_step1.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_register_step1.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_create_category.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_create_category.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_menu_list.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_menu_list.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_generate_qr.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_generate_qr.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_order_detail.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_order_detail.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_restaurant_profile.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_restaurant_profile.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/item_order.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/item_order.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_peak_hours.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_peak_hours.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_welcome.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_welcome.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_login.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_login.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_ai_recommendations.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_ai_recommendations.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_dashboard.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_dashboard.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_register_step2.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_register_step2.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_login.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_login.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_register_step1.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step1.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_restaurant_profile.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_restaurant_profile.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_orders_list.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_orders_list.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/item_menu_item.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/item_menu_item.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_change_password.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_change_password.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_register_step3.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_register_step3.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_account_success.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_account_success.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_generate_qr.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_generate_qr.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_add_menu_item.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_add_menu_item.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_notification_settings.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_notification_settings.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_order_detail.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_order_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\item_insight.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_insight.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_edit_restaurant.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_edit_restaurant.xml"
     },
     {
         "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_dashboard.xml",
         "source": "com.menuapp.owner.app-main-57:/layout/fragment_dashboard.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_splash.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_splash.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_register_step2.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step2.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/item_insight.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/item_insight.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_sales_analytics.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_sales_analytics.xml"
     },
     {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_popular_dishes.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_popular_dishes.xml"
-    },
-    {
-        "merged": "com.menuapp.owner.app-mergeDebugResources-54:/layout/fragment_settings.xml",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_settings.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-mergeDebugResources-54:\\layout\\fragment_forgot_password.xml",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_forgot_password.xml"
     }
 ]
