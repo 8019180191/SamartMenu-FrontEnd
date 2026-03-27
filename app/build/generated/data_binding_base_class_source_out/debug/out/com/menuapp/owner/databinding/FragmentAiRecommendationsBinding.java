@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
@@ -24,12 +25,21 @@ public final class FragmentAiRecommendationsBinding implements ViewBinding {
   public final ImageButton btnBack;
 
   @NonNull
+  public final LinearLayout layoutEmpty;
+
+  @NonNull
+  public final ProgressBar progressBar;
+
+  @NonNull
   public final RecyclerView rvInsights;
 
   private FragmentAiRecommendationsBinding(@NonNull LinearLayout rootView,
-      @NonNull ImageButton btnBack, @NonNull RecyclerView rvInsights) {
+      @NonNull ImageButton btnBack, @NonNull LinearLayout layoutEmpty,
+      @NonNull ProgressBar progressBar, @NonNull RecyclerView rvInsights) {
     this.rootView = rootView;
     this.btnBack = btnBack;
+    this.layoutEmpty = layoutEmpty;
+    this.progressBar = progressBar;
     this.rvInsights = rvInsights;
   }
 
@@ -66,13 +76,26 @@ public final class FragmentAiRecommendationsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.layout_empty;
+      LinearLayout layoutEmpty = ViewBindings.findChildViewById(rootView, id);
+      if (layoutEmpty == null) {
+        break missingId;
+      }
+
+      id = R.id.progress_bar;
+      ProgressBar progressBar = ViewBindings.findChildViewById(rootView, id);
+      if (progressBar == null) {
+        break missingId;
+      }
+
       id = R.id.rv_insights;
       RecyclerView rvInsights = ViewBindings.findChildViewById(rootView, id);
       if (rvInsights == null) {
         break missingId;
       }
 
-      return new FragmentAiRecommendationsBinding((LinearLayout) rootView, btnBack, rvInsights);
+      return new FragmentAiRecommendationsBinding((LinearLayout) rootView, btnBack, layoutEmpty,
+          progressBar, rvInsights);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

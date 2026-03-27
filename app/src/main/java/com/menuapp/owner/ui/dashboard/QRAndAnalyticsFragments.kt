@@ -161,27 +161,53 @@ class PopularDishesFragment : Fragment() {
             try {
                 val resp = repo.getPopularDishes()
                 if (resp.isSuccessful && resp.body() != null) {
-                    val dishes = resp.body()!!.dishes
-                    if (dishes.isEmpty()) {
+                    val allDishes = resp.body()!!.dishes
+                    if (allDishes.isEmpty()) {
                         Toast.makeText(requireContext(), "No order data yet", Toast.LENGTH_SHORT).show()
                         return@launch
                     }
+                    // Show only top 5 dishes for a clean look
+                    val dishes = allDishes.take(5)
                     val entries = dishes.mapIndexed { idx, d -> BarEntry(idx.toFloat(), d.totalOrders.toFloat()) }
-                    val labels = dishes.map { it.name.take(12) }
-                    val dataSet = BarDataSet(entries, "Orders").apply {
+                    val labels = dishes.map {
+                        if (it.name.length > 10) it.name.take(10) + "…" else it.name
+                    }
+                    val dataSet = BarDataSet(entries, "").apply {
                         color = resources.getColor(R.color.red_primary, null)
+                        valueTextSize = 12f
+                        valueFormatter = object : com.github.mikephil.charting.formatter.ValueFormatter() {
+                            override fun getFormattedValue(value: Float): String {
+                                return value.toInt().toString()
+                            }
+                        }
                     }
                     b.barChart.apply {
-                        data = BarData(dataSet)
+                        data = BarData(dataSet).apply {
+                            barWidth = 0.5f
+                        }
                         xAxis.apply {
                             valueFormatter = IndexAxisValueFormatter(labels)
                             position = XAxis.XAxisPosition.BOTTOM
                             setDrawGridLines(false)
+                            setDrawAxisLine(false)
                             granularity = 1f
-                            labelRotationAngle = -30f
+                            labelRotationAngle = 0f
+                            textSize = 11f
+                            yOffset = 8f
+                            labelCount = dishes.size
+                        }
+                        axisLeft.apply {
+                            setDrawGridLines(false)
+                            setDrawAxisLine(false)
+                            setDrawLabels(false)
+                            axisMinimum = 0f
                         }
                         axisRight.isEnabled = false
                         description.isEnabled = false
+                        legend.isEnabled = false
+                        setFitBars(true)
+                        setTouchEnabled(false)
+                        setExtraOffsets(8f, 16f, 8f, 16f)
                         animateY(800)
                         invalidate()
                     }

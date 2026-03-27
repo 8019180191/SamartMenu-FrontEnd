@@ -4,12 +4,14 @@ package com.menuapp.owner.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.menuapp.owner.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -17,19 +19,55 @@ import java.lang.String;
 
 public final class ItemInsightBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final MaterialCardView rootView;
 
   @NonNull
-  public final TextView tvInsight;
+  public final MaterialButton btnAction;
 
-  private ItemInsightBinding(@NonNull LinearLayout rootView, @NonNull TextView tvInsight) {
+  @NonNull
+  public final MaterialCardView cardImpact;
+
+  @NonNull
+  public final ImageView ivInsightIcon;
+
+  @NonNull
+  public final TextView tvAiRecommendation;
+
+  @NonNull
+  public final TextView tvDismiss;
+
+  @NonNull
+  public final TextView tvImpactTag;
+
+  @NonNull
+  public final TextView tvInsightDesc;
+
+  @NonNull
+  public final TextView tvInsightTitle;
+
+  @NonNull
+  public final View viewAccent;
+
+  private ItemInsightBinding(@NonNull MaterialCardView rootView, @NonNull MaterialButton btnAction,
+      @NonNull MaterialCardView cardImpact, @NonNull ImageView ivInsightIcon,
+      @NonNull TextView tvAiRecommendation, @NonNull TextView tvDismiss,
+      @NonNull TextView tvImpactTag, @NonNull TextView tvInsightDesc,
+      @NonNull TextView tvInsightTitle, @NonNull View viewAccent) {
     this.rootView = rootView;
-    this.tvInsight = tvInsight;
+    this.btnAction = btnAction;
+    this.cardImpact = cardImpact;
+    this.ivInsightIcon = ivInsightIcon;
+    this.tvAiRecommendation = tvAiRecommendation;
+    this.tvDismiss = tvDismiss;
+    this.tvImpactTag = tvImpactTag;
+    this.tvInsightDesc = tvInsightDesc;
+    this.tvInsightTitle = tvInsightTitle;
+    this.viewAccent = viewAccent;
   }
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public MaterialCardView getRoot() {
     return rootView;
   }
 
@@ -54,13 +92,63 @@ public final class ItemInsightBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.tv_insight;
-      TextView tvInsight = ViewBindings.findChildViewById(rootView, id);
-      if (tvInsight == null) {
+      id = R.id.btn_action;
+      MaterialButton btnAction = ViewBindings.findChildViewById(rootView, id);
+      if (btnAction == null) {
         break missingId;
       }
 
-      return new ItemInsightBinding((LinearLayout) rootView, tvInsight);
+      id = R.id.card_impact;
+      MaterialCardView cardImpact = ViewBindings.findChildViewById(rootView, id);
+      if (cardImpact == null) {
+        break missingId;
+      }
+
+      id = R.id.iv_insight_icon;
+      ImageView ivInsightIcon = ViewBindings.findChildViewById(rootView, id);
+      if (ivInsightIcon == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_ai_recommendation;
+      TextView tvAiRecommendation = ViewBindings.findChildViewById(rootView, id);
+      if (tvAiRecommendation == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_dismiss;
+      TextView tvDismiss = ViewBindings.findChildViewById(rootView, id);
+      if (tvDismiss == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_impact_tag;
+      TextView tvImpactTag = ViewBindings.findChildViewById(rootView, id);
+      if (tvImpactTag == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_insight_desc;
+      TextView tvInsightDesc = ViewBindings.findChildViewById(rootView, id);
+      if (tvInsightDesc == null) {
+        break missingId;
+      }
+
+      id = R.id.tv_insight_title;
+      TextView tvInsightTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tvInsightTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.view_accent;
+      View viewAccent = ViewBindings.findChildViewById(rootView, id);
+      if (viewAccent == null) {
+        break missingId;
+      }
+
+      return new ItemInsightBinding((MaterialCardView) rootView, btnAction, cardImpact,
+          ivInsightIcon, tvAiRecommendation, tvDismiss, tvImpactTag, tvInsightDesc, tvInsightTitle,
+          viewAccent);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

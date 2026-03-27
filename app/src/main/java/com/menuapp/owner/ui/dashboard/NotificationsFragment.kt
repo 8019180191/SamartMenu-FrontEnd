@@ -7,27 +7,25 @@ import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.menuapp.owner.R
+import com.menuapp.owner.data.models.OwnerNotification
+import com.menuapp.owner.data.repository.AppRepository
 import com.menuapp.owner.databinding.FragmentNotificationsBinding
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-
-data class AppNotification(
-    val id: Long,
-    val icon: String,
-    val title: String,
-    val body: String,
-    val timestamp: Long,
-    var isRead: Boolean = false
-)
+import java.util.TimeZone
 
 class NotificationsFragment : Fragment() {
     private var _b: FragmentNotificationsBinding? = null
     private val b get() = _b!!
+    private val repo by lazy { AppRepository(requireContext()) }
+    private val notifications = mutableListOf<OwnerNotification>()
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
         FragmentNotificationsBinding.inflate(i, c, false).also { _b = it }.root
@@ -36,29 +34,47 @@ class NotificationsFragment : Fragment() {
         super.onViewCreated(v, s)
         b.btnBack.setOnClickListener { findNavController().navigateUp() }
 
-        // Load notifications from SharedPreferences
-        val prefs = requireContext().getSharedPreferences("notifications", android.content.Context.MODE_PRIVATE)
-        val stored = prefs.getStringSet("notif_list", emptySet())?.toMutableList() ?: mutableListOf()
-
-        // Also add some example system notifications if none exist
-        val notifications = mutableListOf<AppNotification>()
-
-        // Parse stored notifications (format: id|icon|title|body|timestamp|read)
-        stored.forEach { raw ->
-            val parts = raw.split("|")
-            if (parts.size >= 6) {
-                notifications.add(AppNotification(
-                    id = parts[0].toLongOrNull() ?: 0,
-                    icon = parts[1],
-                    title = parts[2],
-                    body = parts[3],
-                    timestamp = parts[4].toLongOrNull() ?: 0,
-                    isRead = parts[5] == "true"
-                ))
+        b.btnClearAll.setOnClickListener {
+            lifecycleScope.launch {
+                try {
+                    val resp = repo.clearAllNotifications()
+                    if (resp.isSuccessful) {
+                        notifications.clear()
+                        updateUI()
+                        Toast.makeText(requireContext(), "All notifications cleared", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), "Failed to clear", Toast.LENGTH_SHORT).show()
+                }
             }
         }
-        notifications.sortByDescending { it.timestamp }
 
+        loadNotifications()
+    }
+
+    private fun loadNotifications() {
+        lifecycleScope.launch {
+            try {
+                val resp = repo.getNotifications()
+                if (resp.isSuccessful && resp.body() != null) {
+                    notifications.clear()
+                    notifications.addAll(resp.body()!!)
+                    updateUI()
+                    // Mark all as read
+                    if (notifications.any { !it.isRead }) {
+                        repo.markAllRead()
+                    }
+                } else {
+                    val errorMsg = resp.errorBody()?.string() ?: "Unknown error"
+                    Toast.makeText(requireContext(), "Error: $errorMsg", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Connection error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun updateUI() {
         if (notifications.isEmpty()) {
             b.layoutEmpty.visibility = View.VISIBLE
             b.rvNotifications.visibility = View.GONE
@@ -66,33 +82,34 @@ class NotificationsFragment : Fragment() {
         } else {
             b.layoutEmpty.visibility = View.GONE
             b.rvNotifications.visibility = View.VISIBLE
+            b.btnClearAll.visibility = View.VISIBLE
             b.rvNotifications.layoutManager = LinearLayoutManager(requireContext())
-            b.rvNotifications.adapter = NotificationsAdapter(notifications)
-
-            b.btnClearAll.setOnClickListener {
-                prefs.edit().remove("notif_list").apply()
-                notifications.clear()
-                b.layoutEmpty.visibility = View.VISIBLE
-                b.rvNotifications.visibility = View.GONE
-                b.btnClearAll.visibility = View.GONE
-                Toast.makeText(requireContext(), "All notifications cleared", Toast.LENGTH_SHORT).show()
+            b.rvNotifications.adapter = NotificationsAdapter(notifications) { id, position ->
+                deleteNotification(id, position)
             }
         }
+    }
 
-        // Mark all as read
-        val updated = mutableSetOf<String>()
-        notifications.forEach { n ->
-            n.isRead = true
-            updated.add("${n.id}|${n.icon}|${n.title}|${n.body}|${n.timestamp}|true")
+    private fun deleteNotification(id: Int, position: Int) {
+        lifecycleScope.launch {
+            try {
+                val resp = repo.deleteNotification(id)
+                if (resp.isSuccessful) {
+                    notifications.removeAt(position)
+                    b.rvNotifications.adapter?.notifyItemRemoved(position)
+                    if (notifications.isEmpty()) updateUI()
+                }
+            } catch (_: Exception) {}
         }
-        if (updated.isNotEmpty()) prefs.edit().putStringSet("notif_list", updated).apply()
     }
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 }
 
-class NotificationsAdapter(private val list: MutableList<AppNotification>) :
-    RecyclerView.Adapter<NotificationsAdapter.VH>() {
+class NotificationsAdapter(
+    private val list: MutableList<OwnerNotification>,
+    private val onDelete: (Int, Int) -> Unit
+) : RecyclerView.Adapter<NotificationsAdapter.VH>() {
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
         val tvIcon: TextView = v.findViewById(R.id.tv_icon)
@@ -100,6 +117,7 @@ class NotificationsAdapter(private val list: MutableList<AppNotification>) :
         val tvBody: TextView = v.findViewById(R.id.tv_body)
         val tvTime: TextView = v.findViewById(R.id.tv_time)
         val viewUnread: View = v.findViewById(R.id.view_unread)
+        val btnDelete: View = v.findViewById(R.id.btn_delete)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, vt: Int): VH =
@@ -112,29 +130,39 @@ class NotificationsAdapter(private val list: MutableList<AppNotification>) :
         h.tvIcon.text = n.icon
         h.tvTitle.text = n.title
         h.tvBody.text = n.body
-        h.tvTime.text = formatTime(n.timestamp)
+        h.tvTime.text = formatTime(n.createdAt)
         h.viewUnread.visibility = if (n.isRead) View.GONE else View.VISIBLE
+
+        h.btnDelete.setOnClickListener {
+            val currentPos = h.adapterPosition
+            if (currentPos != RecyclerView.NO_POSITION) {
+                onDelete(n.id, currentPos)
+            }
+        }
     }
 
-    private fun formatTime(ts: Long): String {
-        val now = System.currentTimeMillis()
-        val diff = now - ts
-        return when {
-            diff < 60_000 -> "Just now"
-            diff < 3_600_000 -> "${diff / 60_000} min ago"
-            diff < 86_400_000 -> "${diff / 3_600_000}h ago"
-            else -> SimpleDateFormat("dd MMM", Locale.getDefault()).format(Date(ts))
+    private fun formatTime(isoString: String): String {
+        return try {
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+            sdf.timeZone = TimeZone.getTimeZone("UTC")
+            val date = sdf.parse(isoString.take(19)) ?: return isoString
+            val now = System.currentTimeMillis()
+            val diff = now - date.time
+            when {
+                diff < 60_000 -> "Just now"
+                diff < 3_600_000 -> "${diff / 60_000} min ago"
+                diff < 86_400_000 -> "${diff / 3_600_000}h ago"
+                else -> SimpleDateFormat("dd MMM", Locale.getDefault()).format(date)
+            }
+        } catch (_: Exception) {
+            isoString
         }
     }
 }
 
-// Helper to save a notification (call this from anywhere when something notable happens)
 object NotificationHelper {
     fun save(context: android.content.Context, icon: String, title: String, body: String) {
-        val prefs = context.getSharedPreferences("notifications", android.content.Context.MODE_PRIVATE)
-        val stored = prefs.getStringSet("notif_list", emptySet())?.toMutableSet() ?: mutableSetOf()
-        val id = System.currentTimeMillis()
-        stored.add("$id|$icon|$title|$body|$id|false")
-        prefs.edit().putStringSet("notif_list", stored).apply()
+        // No longer needed — notifications are now created server-side.
+        // Kept as a no-op for backward compatibility if referenced elsewhere.
     }
 }

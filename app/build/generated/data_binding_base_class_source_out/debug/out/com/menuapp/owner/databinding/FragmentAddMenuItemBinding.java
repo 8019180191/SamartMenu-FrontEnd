@@ -59,17 +59,23 @@ public final class FragmentAddMenuItemBinding implements ViewBinding {
   public final Spinner spinnerSpice;
 
   @NonNull
+  public final Spinner spinnerState;
+
+  @NonNull
   public final Switch switchAvailable;
 
   @NonNull
   public final TextView tvImageHint;
 
+  @NonNull
+  public final TextView tvTitle;
+
   private FragmentAddMenuItemBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnBack,
       @NonNull Button btnPickImage, @NonNull Button btnSave, @NonNull EditText etDescription,
       @NonNull EditText etName, @NonNull EditText etPrepTime, @NonNull EditText etPrice,
       @NonNull EditText etTags, @NonNull ImageView ivItemPreview, @NonNull Spinner spinnerCategory,
-      @NonNull Spinner spinnerSpice, @NonNull Switch switchAvailable,
-      @NonNull TextView tvImageHint) {
+      @NonNull Spinner spinnerSpice, @NonNull Spinner spinnerState, @NonNull Switch switchAvailable,
+      @NonNull TextView tvImageHint, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnPickImage = btnPickImage;
@@ -82,8 +88,10 @@ public final class FragmentAddMenuItemBinding implements ViewBinding {
     this.ivItemPreview = ivItemPreview;
     this.spinnerCategory = spinnerCategory;
     this.spinnerSpice = spinnerSpice;
+    this.spinnerState = spinnerState;
     this.switchAvailable = switchAvailable;
     this.tvImageHint = tvImageHint;
+    this.tvTitle = tvTitle;
   }
 
   @Override
@@ -179,6 +187,12 @@ public final class FragmentAddMenuItemBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.spinner_state;
+      Spinner spinnerState = ViewBindings.findChildViewById(rootView, id);
+      if (spinnerState == null) {
+        break missingId;
+      }
+
       id = R.id.switch_available;
       Switch switchAvailable = ViewBindings.findChildViewById(rootView, id);
       if (switchAvailable == null) {
@@ -191,9 +205,15 @@ public final class FragmentAddMenuItemBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_title;
+      TextView tvTitle = ViewBindings.findChildViewById(rootView, id);
+      if (tvTitle == null) {
+        break missingId;
+      }
+
       return new FragmentAddMenuItemBinding((LinearLayout) rootView, btnBack, btnPickImage, btnSave,
           etDescription, etName, etPrepTime, etPrice, etTags, ivItemPreview, spinnerCategory,
-          spinnerSpice, switchAvailable, tvImageHint);
+          spinnerSpice, spinnerState, switchAvailable, tvImageHint, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

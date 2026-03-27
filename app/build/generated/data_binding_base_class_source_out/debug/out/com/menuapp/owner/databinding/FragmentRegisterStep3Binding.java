@@ -33,14 +33,23 @@ public final class FragmentRegisterStep3Binding implements ViewBinding {
   @NonNull
   public final EditText etPassword;
 
+  @NonNull
+  public final ImageButton toggleConfirmPassword;
+
+  @NonNull
+  public final ImageButton togglePassword;
+
   private FragmentRegisterStep3Binding(@NonNull ScrollView rootView, @NonNull ImageButton btnBack,
       @NonNull Button btnCreateAccount, @NonNull EditText etConfirmPassword,
-      @NonNull EditText etPassword) {
+      @NonNull EditText etPassword, @NonNull ImageButton toggleConfirmPassword,
+      @NonNull ImageButton togglePassword) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnCreateAccount = btnCreateAccount;
     this.etConfirmPassword = etConfirmPassword;
     this.etPassword = etPassword;
+    this.toggleConfirmPassword = toggleConfirmPassword;
+    this.togglePassword = togglePassword;
   }
 
   @Override
@@ -94,8 +103,20 @@ public final class FragmentRegisterStep3Binding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.toggle_confirm_password;
+      ImageButton toggleConfirmPassword = ViewBindings.findChildViewById(rootView, id);
+      if (toggleConfirmPassword == null) {
+        break missingId;
+      }
+
+      id = R.id.toggle_password;
+      ImageButton togglePassword = ViewBindings.findChildViewById(rootView, id);
+      if (togglePassword == null) {
+        break missingId;
+      }
+
       return new FragmentRegisterStep3Binding((ScrollView) rootView, btnBack, btnCreateAccount,
-          etConfirmPassword, etPassword);
+          etConfirmPassword, etPassword, toggleConfirmPassword, togglePassword);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

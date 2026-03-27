@@ -35,16 +35,10 @@ public final class FragmentEditRestaurantBinding implements ViewBinding {
   public final EditText etAddress;
 
   @NonNull
-  public final EditText etDescription;
-
-  @NonNull
   public final EditText etOwnerName;
 
   @NonNull
   public final EditText etOwnerPhone;
-
-  @NonNull
-  public final EditText etPhone;
 
   @NonNull
   public final EditText etRestaurantName;
@@ -60,19 +54,16 @@ public final class FragmentEditRestaurantBinding implements ViewBinding {
 
   private FragmentEditRestaurantBinding(@NonNull LinearLayout rootView,
       @NonNull ImageButton btnBack, @NonNull Button btnPickLogo, @NonNull Button btnSave,
-      @NonNull EditText etAddress, @NonNull EditText etDescription, @NonNull EditText etOwnerName,
-      @NonNull EditText etOwnerPhone, @NonNull EditText etPhone, @NonNull EditText etRestaurantName,
-      @NonNull EditText etRestaurantType, @NonNull EditText etTableCount,
-      @NonNull CircleImageView ivLogo) {
+      @NonNull EditText etAddress, @NonNull EditText etOwnerName, @NonNull EditText etOwnerPhone,
+      @NonNull EditText etRestaurantName, @NonNull EditText etRestaurantType,
+      @NonNull EditText etTableCount, @NonNull CircleImageView ivLogo) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnPickLogo = btnPickLogo;
     this.btnSave = btnSave;
     this.etAddress = etAddress;
-    this.etDescription = etDescription;
     this.etOwnerName = etOwnerName;
     this.etOwnerPhone = etOwnerPhone;
-    this.etPhone = etPhone;
     this.etRestaurantName = etRestaurantName;
     this.etRestaurantType = etRestaurantType;
     this.etTableCount = etTableCount;
@@ -130,12 +121,6 @@ public final class FragmentEditRestaurantBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.et_description;
-      EditText etDescription = ViewBindings.findChildViewById(rootView, id);
-      if (etDescription == null) {
-        break missingId;
-      }
-
       id = R.id.et_owner_name;
       EditText etOwnerName = ViewBindings.findChildViewById(rootView, id);
       if (etOwnerName == null) {
@@ -145,12 +130,6 @@ public final class FragmentEditRestaurantBinding implements ViewBinding {
       id = R.id.et_owner_phone;
       EditText etOwnerPhone = ViewBindings.findChildViewById(rootView, id);
       if (etOwnerPhone == null) {
-        break missingId;
-      }
-
-      id = R.id.et_phone;
-      EditText etPhone = ViewBindings.findChildViewById(rootView, id);
-      if (etPhone == null) {
         break missingId;
       }
 
@@ -179,8 +158,8 @@ public final class FragmentEditRestaurantBinding implements ViewBinding {
       }
 
       return new FragmentEditRestaurantBinding((LinearLayout) rootView, btnBack, btnPickLogo,
-          btnSave, etAddress, etDescription, etOwnerName, etOwnerPhone, etPhone, etRestaurantName,
-          etRestaurantType, etTableCount, ivLogo);
+          btnSave, etAddress, etOwnerName, etOwnerPhone, etRestaurantName, etRestaurantType,
+          etTableCount, ivLogo);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

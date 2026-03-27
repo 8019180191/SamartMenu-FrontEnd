@@ -32,9 +32,14 @@
     <TextView android:id="@+id/tv_empty_menu" android:text="No menu items yet. Add your first item!"
         android:textColor="@color/gray_400" android:textAlignment="center" android:padding="40dp"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone"/>
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_menu_items"
-        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:padding="8dp" android:clipToPadding="false"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_menu_items"
+        android:layout_width="match_parent"
+        android:layout_height="618dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="8dp" />
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_item" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:src="@drawable/ic_add" app:backgroundTint="@color/red_primary"

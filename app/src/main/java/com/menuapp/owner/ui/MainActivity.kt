@@ -5,6 +5,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
 import com.menuapp.owner.R
 import com.menuapp.owner.data.repository.AppRepository
 import com.menuapp.owner.databinding.ActivityMainBinding
@@ -38,9 +39,6 @@ class MainActivity : AppCompatActivity() {
         R.id.popularDishesFragment
     )
 
-    // Guard flag — prevents the destination-change listener from re-triggering navigation
-    private var isNavigatingFromBottomNav = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -52,52 +50,16 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
 
-        // Bottom nav click → navigate
-        binding.bottomNav.setOnItemSelectedListener { item ->
-            if (isNavigatingFromBottomNav) return@setOnItemSelectedListener true
-            isNavigatingFromBottomNav = true
-            val destId = when (item.itemId) {
-                R.id.nav_home     -> R.id.dashboardFragment
-                R.id.nav_menu     -> R.id.menuListFragment
-                R.id.nav_orders   -> R.id.ordersListFragment
-                R.id.nav_analytics -> R.id.salesAnalyticsFragment
-                R.id.nav_profile  -> R.id.restaurantProfileFragment
-                else               -> null
-            }
-            if (destId != null && navController.currentDestination?.id != destId) {
-                navController.navigate(destId)
-            }
-            isNavigatingFromBottomNav = false
-            true
-        }
+        // Standard setup: This handles all tab selection and destination sync automatically
+        binding.bottomNav.setupWithNavController(navController)
 
-        // Destination changed → update selected tab icon (WITHOUT calling setSelectedItemId)
+        // Visibility and Home behavior
         navController.addOnDestinationChangedListener { _, destination, _ ->
             if (destination.id in hideNavDestinations) {
                 binding.bottomNav.visibility = View.GONE
             } else {
                 binding.bottomNav.visibility = View.VISIBLE
-                // Use isChecked directly so it doesn't re-trigger onItemSelectedListener
-                val navItemId = when (destination.id) {
-                    R.id.dashboardFragment                          -> R.id.nav_home
-                    R.id.menuListFragment                           -> R.id.nav_menu
-                    R.id.ordersListFragment, R.id.orderHistoryFragment -> R.id.nav_orders
-                    R.id.salesAnalyticsFragment,
-                    R.id.aiRecommendationsFragment                  -> R.id.nav_analytics
-                    R.id.restaurantProfileFragment,
-                    R.id.settingsFragment                           -> R.id.nav_profile
-                    else                                            -> null
-                }
-                if (navItemId != null) {
-                    // Silently check the right tab without triggering item-selected callback
-                    binding.bottomNav.menu.findItem(navItemId)?.isChecked = true
-                }
             }
-        }
-
-        // If already logged in, jump straight to dashboard
-        if (repository.isLoggedIn()) {
-            navController.navigate(R.id.action_splash_to_dashboard)
         }
     }
 

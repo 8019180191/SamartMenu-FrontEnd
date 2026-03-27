@@ -6,25 +6,21 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.github.dhaval2404.imagepicker.ImagePicker
 import com.menuapp.owner.R
 import com.menuapp.owner.data.repository.AppRepository
-import com.menuapp.owner.data.models.PopularDish
-import com.menuapp.owner.databinding.FragmentAiRecommendationsBinding
 import com.menuapp.owner.databinding.FragmentChangePasswordBinding
 import com.menuapp.owner.databinding.FragmentEditRestaurantBinding
-import com.menuapp.owner.databinding.FragmentMenuItemDetailBinding
 import com.menuapp.owner.databinding.FragmentNotificationSettingsBinding
 import com.menuapp.owner.databinding.FragmentRestaurantProfileBinding
 import com.menuapp.owner.databinding.FragmentSettingsBinding
 import kotlinx.coroutines.launch
-
 
 // ─────────────── RESTAURANT PROFILE ──────────────────
 class RestaurantProfileFragment : Fragment() {
@@ -77,11 +73,15 @@ class EditRestaurantFragment : Fragment() {
     private var logoFile: java.io.File? = null
     private var cameraUri: android.net.Uri? = null
 
-    private val galleryLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        uri?.let { handleLogoUri(it) }
-    }
-    private val cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
-        if (success) cameraUri?.let { handleLogoUri(it) }
+    private val imageLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val resultCode = result.resultCode
+        val data = result.data
+        if (resultCode == android.app.Activity.RESULT_OK) {
+            val fileUri = data?.data!!
+            handleLogoUri(fileUri)
+        } else if (resultCode == ImagePicker.RESULT_ERROR) {
+            Toast.makeText(requireContext(), ImagePicker.getError(data), Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
@@ -97,22 +97,13 @@ class EditRestaurantFragment : Fragment() {
     }
 
     private fun showImagePicker() {
-        androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Change Restaurant Logo")
-            .setItems(arrayOf("📷 Take Photo", "🖼️ Choose from Gallery")) { _, which ->
-                when (which) {
-                    0 -> {
-                        val values = android.content.ContentValues().apply {
-                            put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                        }
-                        cameraUri = requireContext().contentResolver.insert(
-                            android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values
-                        )
-                        cameraUri?.let { cameraLauncher.launch(it) }
-                    }
-                    1 -> galleryLauncher.launch("image/*")
-                }
-            }.show()
+        ImagePicker.with(this)
+            .crop(1f, 1f)	    			
+            .compress(1024)			
+            .maxResultSize(1080, 1080)	
+            .createIntent { intent ->
+                imageLauncher.launch(intent)
+            }
     }
 
     private fun handleLogoUri(uri: android.net.Uri) {
@@ -136,8 +127,6 @@ class EditRestaurantFragment : Fragment() {
                     b.etRestaurantName.setText(r.name)
                     b.etRestaurantType.setText(r.restaurantType)
                     b.etAddress.setText(r.address)
-                    b.etPhone.setText(r.phone)
-                    b.etDescription.setText(r.description)
                     b.etOwnerName.setText(r.ownerName)
                     b.etOwnerPhone.setText(r.ownerPhone)
                     b.etTableCount.setText(r.tableCount.toString())
@@ -155,8 +144,6 @@ class EditRestaurantFragment : Fragment() {
             "name" to b.etRestaurantName.text.toString(),
             "restaurant_type" to b.etRestaurantType.text.toString(),
             "address" to b.etAddress.text.toString(),
-            "phone" to b.etPhone.text.toString(),
-            "description" to b.etDescription.text.toString(),
             "owner_name" to b.etOwnerName.text.toString(),
             "owner_phone" to b.etOwnerPhone.text.toString(),
             "table_count" to b.etTableCount.text.toString()
@@ -165,11 +152,9 @@ class EditRestaurantFragment : Fragment() {
             try {
                 val resp = repo.updateRestaurant(fields)
                 if (resp.isSuccessful) {
-                    // Also upload logo if changed
                     logoFile?.let { file ->
                         repo.uploadLogo(file)
                     }
-                    NotificationHelper.save(requireContext(), "🏪", "Profile Updated", "Restaurant info saved successfully")
                     Toast.makeText(requireContext(), "Profile updated!", Toast.LENGTH_SHORT).show()
                     findNavController().navigateUp()
                 } else {
@@ -183,7 +168,6 @@ class EditRestaurantFragment : Fragment() {
 
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 }
-
 
 // ─────────────── SETTINGS ─────────────────────────
 class SettingsFragment : Fragment() {
@@ -274,125 +258,45 @@ class NotificationSettingsFragment : Fragment() {
 
     override fun onViewCreated(v: View, s: Bundle?) {
         super.onViewCreated(v, s)
+        val repo = AppRepository(requireContext())
         b.btnBack.setOnClickListener { findNavController().navigateUp() }
-        val prefs = requireContext().getSharedPreferences("notif_prefs", android.content.Context.MODE_PRIVATE)
-        b.switchNewOrder.isChecked = prefs.getBoolean("new_order", true)
-        b.switchStatusUpdate.isChecked = prefs.getBoolean("status_update", true)
-        b.switchDailySummary.isChecked = prefs.getBoolean("daily_summary", false)
-
-        b.btnSave.setOnClickListener {
-            prefs.edit()
-                .putBoolean("new_order", b.switchNewOrder.isChecked)
-                .putBoolean("status_update", b.switchStatusUpdate.isChecked)
-                .putBoolean("daily_summary", b.switchDailySummary.isChecked)
-                .apply()
-            Toast.makeText(requireContext(), "Settings saved", Toast.LENGTH_SHORT).show()
-            findNavController().navigateUp()
-        }
-    }
-    override fun onDestroyView() { super.onDestroyView(); _b = null }
-}
-
-// ─────────────── AI RECOMMENDATIONS ──────────────────
-class AIRecommendationsFragment : Fragment() {
-    private var _b: FragmentAiRecommendationsBinding? = null
-    private val b get() = _b!!
-    private val repo by lazy { AppRepository(requireContext()) }
-
-    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
-        FragmentAiRecommendationsBinding.inflate(i, c, false).also { _b = it }.root
-
-    override fun onViewCreated(v: View, s: Bundle?) {
-        super.onViewCreated(v, s)
-        b.btnBack.setOnClickListener { findNavController().navigateUp() }
-        loadInsights()
-    }
-
-    private fun loadInsights() {
+        
+        // Load settings from backend
         lifecycleScope.launch {
             try {
-                val popularResp = repo.getPopularDishes()
-                val peakResp = repo.getPeakHours()
-                val insights = mutableListOf<String>()
-
-                if (popularResp.isSuccessful) {
-                    val top = popularResp.body()?.dishes?.firstOrNull()
-                    top?.let { insights.add("🏆 Your most popular dish is \"${it.name}\" with ${it.totalOrders} orders!") }
-                    val low = popularResp.body()?.dishes?.lastOrNull()
-                    low?.let {
-                        if (it.totalOrders == 0) insights.add("⚠️ \"${it.name}\" has never been ordered — consider promoting or removing it.")
-                    }
+                val resp = repo.getNotificationSettings()
+                if (resp.isSuccessful && resp.body() != null) {
+                    val settings = resp.body()!!
+                    b.switchNewOrder.isChecked = settings.newOrderAlerts
+                    b.switchStatusUpdate.isChecked = settings.orderStatusUpdates
+                    b.switchDailySummary.isChecked = settings.dailySalesSummary
+                    b.switchAiSuggestions.isChecked = settings.aiSuggestions
                 }
-                if (peakResp.isSuccessful) {
-                    val peakHour = peakResp.body()?.hourlyData?.maxByOrNull { it.orders }
-                    peakHour?.let { insights.add("⏰ Your busiest hour is ${it.hour} with ${it.orders} orders. Staff up accordingly!") }
-                }
-                insights.add("💡 Try adding combo deals during off-peak hours (2 PM – 5 PM) to boost sales.")
-                insights.add("⭐ Mark your top 5 dishes as 'Popular' so they appear first for customers.")
-                insights.add("📱 Share your QR code on social media to attract more dine-in customers.")
-
-                b.rvInsights.layoutManager = LinearLayoutManager(requireContext())
-                b.rvInsights.adapter = InsightsAdapter(insights)
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Failed to load insights", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Failed to load settings", Toast.LENGTH_SHORT).show()
             }
         }
-    }
-    override fun onDestroyView() { super.onDestroyView(); _b = null }
-}
 
-class InsightsAdapter(private val insights: List<String>) : RecyclerView.Adapter<InsightsAdapter.VH>() {
-    class VH(v: View) : RecyclerView.ViewHolder(v) {
-        val tvInsight: TextView = v.findViewById(R.id.tv_insight)
-    }
-    override fun onCreateViewHolder(parent: ViewGroup, vt: Int): VH =
-        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_insight, parent, false))
-    override fun getItemCount() = insights.size
-    override fun onBindViewHolder(h: VH, pos: Int) { h.tvInsight.text = insights[pos] }
-}
-
-// ─────────────── MENU ITEM DETAIL ─────────────────────
-class MenuItemDetailFragment : Fragment() {
-    private var _b: FragmentMenuItemDetailBinding? = null
-    private val b get() = _b!!
-    private val repo by lazy { AppRepository(requireContext()) }
-
-    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
-        FragmentMenuItemDetailBinding.inflate(i, c, false).also { _b = it }.root
-
-    override fun onViewCreated(v: View, s: Bundle?) {
-        super.onViewCreated(v, s)
-        val itemId = arguments?.getInt("item_id") ?: return
-        b.btnBack.setOnClickListener { findNavController().navigateUp() }
-        b.btnEdit.setOnClickListener {
-            findNavController().navigate(
-                R.id.action_menuItemDetail_to_addMenuItem,
-                Bundle().apply { putInt("item_id", itemId) }
+        b.btnSave.setOnClickListener {
+            val settingsMap = mapOf(
+                "new_order_alerts" to b.switchNewOrder.isChecked,
+                "order_status_updates" to b.switchStatusUpdate.isChecked,
+                "daily_sales_summary" to b.switchDailySummary.isChecked,
+                "ai_suggestions" to b.switchAiSuggestions.isChecked
             )
-        }
-        lifecycleScope.launch {
-            try {
-                val resp = repo.getMenuItem(itemId)
-                if (resp.isSuccessful && resp.body() != null) {
-                    val item = resp.body()!!
-                    b.tvName.text = item.name
-                    b.tvCategory.text = item.categoryName.ifEmpty { "Uncategorized" }
-                    b.tvPrice.text = "₹${item.price}"
-                    b.tvDescription.text = item.description.ifEmpty { "No description" }
-                    b.tvPrepTime.text = item.prepTime
-                    b.tvSpiceLevel.text = item.spiceLevel
-                    b.tvTags.text = item.tags.joinToString(", ").ifEmpty { "None" }
-                    b.tvAvailability.text = if (item.isAvailable) "Available ✓" else "Unavailable ✗"
-                    b.tvAvailability.setTextColor(
-                        if (item.isAvailable) 0xFF1B5E20.toInt() else 0xFFB71C1C.toInt()
-                    )
-                    val img = item.displayImage.ifEmpty { item.imageUrl }
-                    if (img.isNotEmpty()) {
-                        Glide.with(requireContext()).load(img).into(b.ivImage)
+            
+            lifecycleScope.launch {
+                try {
+                    val resp = repo.updateNotificationSettings(settingsMap)
+                    if (resp.isSuccessful) {
+                        Toast.makeText(requireContext(), "Settings saved to server", Toast.LENGTH_SHORT).show()
+                        findNavController().navigateUp()
+                    } else {
+                        Toast.makeText(requireContext(), "Failed to save settings", Toast.LENGTH_SHORT).show()
                     }
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Failed to load item", Toast.LENGTH_SHORT).show()
             }
         }
     }

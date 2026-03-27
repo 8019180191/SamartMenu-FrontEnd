@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
@@ -34,21 +35,21 @@ public final class FragmentRegisterStep2Binding implements ViewBinding {
   public final EditText etRestaurantName;
 
   @NonNull
-  public final EditText etRestaurantType;
+  public final EditText etTableCount;
 
   @NonNull
-  public final EditText etTableCount;
+  public final Spinner spinnerRestaurantType;
 
   private FragmentRegisterStep2Binding(@NonNull ScrollView rootView, @NonNull ImageButton btnBack,
       @NonNull Button btnNext, @NonNull EditText etAddress, @NonNull EditText etRestaurantName,
-      @NonNull EditText etRestaurantType, @NonNull EditText etTableCount) {
+      @NonNull EditText etTableCount, @NonNull Spinner spinnerRestaurantType) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnNext = btnNext;
     this.etAddress = etAddress;
     this.etRestaurantName = etRestaurantName;
-    this.etRestaurantType = etRestaurantType;
     this.etTableCount = etTableCount;
+    this.spinnerRestaurantType = spinnerRestaurantType;
   }
 
   @Override
@@ -102,20 +103,20 @@ public final class FragmentRegisterStep2Binding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.et_restaurant_type;
-      EditText etRestaurantType = ViewBindings.findChildViewById(rootView, id);
-      if (etRestaurantType == null) {
-        break missingId;
-      }
-
       id = R.id.et_table_count;
       EditText etTableCount = ViewBindings.findChildViewById(rootView, id);
       if (etTableCount == null) {
         break missingId;
       }
 
+      id = R.id.spinner_restaurant_type;
+      Spinner spinnerRestaurantType = ViewBindings.findChildViewById(rootView, id);
+      if (spinnerRestaurantType == null) {
+        break missingId;
+      }
+
       return new FragmentRegisterStep2Binding((ScrollView) rootView, btnBack, btnNext, etAddress,
-          etRestaurantName, etRestaurantType, etTableCount);
+          etRestaurantName, etTableCount, spinnerRestaurantType);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

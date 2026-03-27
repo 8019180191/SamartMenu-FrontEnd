@@ -10,12 +10,23 @@
             android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <TextView android:text="Step 3 of 3 — Last step!" android:textSize="13sp" android:textColor="@color/gray_400"
             android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="28dp"/>
-        <EditText android:id="@+id/et_password" android:layout_width="match_parent" android:layout_height="52dp"
-            android:hint="Create Password (min 6 chars)" android:inputType="textPassword" android:background="@drawable/bg_input"
-            android:paddingHorizontal="16dp" android:textSize="15sp" android:layout_marginBottom="12dp"/>
-        <EditText android:id="@+id/et_confirm_password" android:layout_width="match_parent" android:layout_height="52dp"
-            android:hint="Confirm Password" android:inputType="textPassword" android:background="@drawable/bg_input"
-            android:paddingHorizontal="16dp" android:textSize="15sp" android:layout_marginBottom="28dp"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="12dp">
+            <EditText android:id="@+id/et_password" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:hint="Create Password (8+ chars, A-z, 0-9, @)" android:inputType="textPassword" android:background="@drawable/bg_input"
+                android:paddingHorizontal="16dp" android:paddingEnd="52dp" android:textSize="15sp"/>
+            <ImageButton android:id="@+id/toggle_password" android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@drawable/ic_visibility_off" android:background="@null"
+                android:layout_gravity="center_vertical|end" android:layout_marginEnd="8dp"/>
+        </FrameLayout>
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="28dp">
+            <EditText android:id="@+id/et_confirm_password" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:hint="Confirm Password" android:inputType="textPassword" android:background="@drawable/bg_input"
+                android:paddingHorizontal="16dp" android:paddingEnd="52dp" android:textSize="15sp"/>
+            <ImageButton android:id="@+id/toggle_confirm_password" android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@drawable/ic_visibility_off" android:background="@null"
+                android:layout_gravity="center_vertical|end" android:layout_marginEnd="8dp"/>
+        </FrameLayout>
         <Button android:id="@+id/btn_create_account" android:text="Create Account 🎉"
             android:layout_width="match_parent" android:layout_height="56dp"
             android:backgroundTint="@color/red_primary" android:textColor="@color/white"

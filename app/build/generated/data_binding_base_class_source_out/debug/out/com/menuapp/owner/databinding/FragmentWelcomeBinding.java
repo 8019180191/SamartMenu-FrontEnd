@@ -5,9 +5,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.menuapp.owner.R;
@@ -17,7 +18,7 @@ import java.lang.String;
 
 public final class FragmentWelcomeBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final ConstraintLayout rootView;
 
   @NonNull
   public final Button btnGetStarted;
@@ -25,16 +26,24 @@ public final class FragmentWelcomeBinding implements ViewBinding {
   @NonNull
   public final Button btnLogin;
 
-  private FragmentWelcomeBinding(@NonNull LinearLayout rootView, @NonNull Button btnGetStarted,
-      @NonNull Button btnLogin) {
+  @NonNull
+  public final ImageView logo1;
+
+  @NonNull
+  public final ImageView logo2;
+
+  private FragmentWelcomeBinding(@NonNull ConstraintLayout rootView, @NonNull Button btnGetStarted,
+      @NonNull Button btnLogin, @NonNull ImageView logo1, @NonNull ImageView logo2) {
     this.rootView = rootView;
     this.btnGetStarted = btnGetStarted;
     this.btnLogin = btnLogin;
+    this.logo1 = logo1;
+    this.logo2 = logo2;
   }
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public ConstraintLayout getRoot() {
     return rootView;
   }
 
@@ -71,7 +80,20 @@ public final class FragmentWelcomeBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentWelcomeBinding((LinearLayout) rootView, btnGetStarted, btnLogin);
+      id = R.id.logo1;
+      ImageView logo1 = ViewBindings.findChildViewById(rootView, id);
+      if (logo1 == null) {
+        break missingId;
+      }
+
+      id = R.id.logo2;
+      ImageView logo2 = ViewBindings.findChildViewById(rootView, id);
+      if (logo2 == null) {
+        break missingId;
+      }
+
+      return new FragmentWelcomeBinding((ConstraintLayout) rootView, btnGetStarted, btnLogin, logo1,
+          logo2);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

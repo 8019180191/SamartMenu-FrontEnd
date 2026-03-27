@@ -57,8 +57,12 @@ class AppRepository(private val context: Context) {
     suspend fun register(request: RegisterRequest): Response<RegisterResponse> = api.register(request)
     suspend fun login(request: LoginRequest): Response<AuthResponse> = api.login(request)
     suspend fun forgotPassword(email: String): Response<MessageResponse> = api.forgotPassword(mapOf("email" to email))
-    suspend fun resetPassword(token: String, newPassword: String): Response<MessageResponse> =
-        api.resetPassword(mapOf("token" to token, "new_password" to newPassword))
+
+    suspend fun verifyOTP(email: String, otp: String): Response<MessageResponse> =
+        api.verifyOTP(mapOf("email" to email, "otp" to otp))
+
+    suspend fun resetPassword(email: String, otp: String, newPw: String): Response<MessageResponse> =
+        api.resetPassword(mapOf("email" to email, "otp" to otp, "new_password" to newPw))
     suspend fun changePassword(oldPw: String, newPw: String): Response<MessageResponse> =
         api.changePassword(getAuthHeader(), ChangePasswordRequest(oldPw, newPw))
 
@@ -86,7 +90,7 @@ class AppRepository(private val context: Context) {
 
     suspend fun createMenuItem(
         name: String, description: String, price: String, categoryId: Int?,
-        imageUrl: String, prepTime: String, spiceLevel: String, tags: String, isAvailable: Boolean,
+        imageUrl: String, prepTime: String, spiceLevel: String, state: String, tags: String, isAvailable: Boolean,
         imageFile: File? = null
     ): Response<MenuItem> {
         val fields = mutableMapOf<String, RequestBody>()
@@ -97,6 +101,7 @@ class AppRepository(private val context: Context) {
         fields["image_url"] = str(imageUrl)
         fields["prep_time"] = str(prepTime)
         fields["spice_level"] = str(spiceLevel)
+        fields["state"] = str(state)
         fields["tags"] = str(tags)
         fields["is_available"] = str(if (isAvailable) "true" else "false")
         categoryId?.let { fields["category"] = str(it.toString()) }
@@ -114,7 +119,7 @@ class AppRepository(private val context: Context) {
 
     suspend fun updateMenuItem(
         id: Int, name: String, description: String, price: String, categoryId: Int?,
-        imageUrl: String, prepTime: String, spiceLevel: String, tags: String, isAvailable: Boolean,
+        imageUrl: String, prepTime: String, spiceLevel: String, state: String, tags: String, isAvailable: Boolean,
         imageFile: File? = null
     ): Response<MenuItem> {
         val fields = mutableMapOf<String, RequestBody>()
@@ -125,6 +130,7 @@ class AppRepository(private val context: Context) {
         fields["image_url"] = str(imageUrl)
         fields["prep_time"] = str(prepTime)
         fields["spice_level"] = str(spiceLevel)
+        fields["state"] = str(state)
         fields["tags"] = str(tags)
         fields["is_available"] = str(if (isAvailable) "true" else "false")
         categoryId?.let { fields["category"] = str(it.toString()) }
@@ -149,6 +155,39 @@ class AppRepository(private val context: Context) {
     suspend fun getPopularDishes(): Response<PopularResponse> = api.getPopularDishes(getAuthHeader())
     suspend fun getPeakHours(): Response<PeakHoursResponse> = api.getPeakHours(getAuthHeader())
 
+    suspend fun getAIInsights(): Response<AIInsightsResponse> = api.getAIInsights(getAuthHeader())
+
+    suspend fun updateItemPrice(id: Int, price: Double): Response<Map<String, Any>> =
+        api.updateItemPrice(getAuthHeader(), id, mapOf("price" to price))
+
+    suspend fun createCombo(itemA: Int, itemB: Int, price: Double, name: String? = null): Response<Map<String, Any>> {
+        val body = mutableMapOf<String, Any>(
+            "item_a_id" to itemA,
+            "item_b_id" to itemB,
+            "combo_price" to price
+        )
+        name?.let { body["name"] = it }
+        return api.createCombo(getAuthHeader(), body)
+    }
+
+    suspend fun applyPromotion(id: Int, discountPrice: Double, days: Int): Response<Map<String, Any>> =
+        api.applyPromotion(getAuthHeader(), id, mapOf("discount_price" to discountPrice, "days" to days))
+
     // ─── QR CODE ──────────────────────────────
     suspend fun generateQR(): Response<QRResponse> = api.generateQR(getAuthHeader())
+
+    // ─── NOTIFICATIONS ───────────────────────
+    suspend fun getNotifications(): Response<List<OwnerNotification>> = api.getNotifications(getAuthHeader())
+    suspend fun markAllRead(): Response<MessageResponse> =
+        api.notificationAction(getAuthHeader(), mapOf("action" to "mark_all_read"))
+    suspend fun clearAllNotifications(): Response<MessageResponse> =
+        api.notificationAction(getAuthHeader(), mapOf("action" to "clear_all"))
+    suspend fun deleteNotification(id: Int): Response<Unit> =
+        api.deleteNotification(getAuthHeader(), id)
+
+    suspend fun getNotificationSettings(): Response<NotificationSetting> = 
+        api.getNotificationSettings(getAuthHeader())
+
+    suspend fun updateNotificationSettings(settings: Map<String, Boolean>): Response<Unit> = 
+        api.updateNotificationSettings(getAuthHeader(), settings)
 }

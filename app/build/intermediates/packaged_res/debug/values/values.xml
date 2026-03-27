@@ -1,21 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="item_states">
+        <item>Solids</item>
+        <item>Liquids</item>
+        <item>Semi-Solid</item>
+    </string-array>
     <string-array name="spice_levels">
+        <item>Sweet</item>
+        <item>Very Sweet</item>
         <item>Mild</item>
         <item>Medium</item>
         <item>Hot</item>
         <item>Extra Hot</item>
     </string-array>
     <color name="black">#000000</color>
+    <color name="blue_50">#E3F2FD</color>
+    <color name="blue_500">#2196F3</color>
     <color name="gray_100">#F3F4F6</color>
     <color name="gray_200">#E5E7EB</color>
+    <color name="gray_25">#FBFBFB</color>
     <color name="gray_400">#9CA3AF</color>
     <color name="gray_50">#F9FAFB</color>
     <color name="gray_500">#6B7280</color>
     <color name="gray_700">#374151</color>
     <color name="gray_900">#111827</color>
+    <color name="green_50">#E8F5E9</color>
+    <color name="green_500">#4CAF50</color>
     <color name="green_success">#4CAF50</color>
     <color name="orange_accent">#FF6D00</color>
+    <color name="purple_50">#F3E5F5</color>
+    <color name="purple_500">#9C27B0</color>
     <color name="red_dark">#B71C1C</color>
     <color name="red_light">#FFEBEE</color>
     <color name="red_primary">#E53935</color>
@@ -70,7 +84,7 @@
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:letterSpacing">0.02</item>
     </style>
-    <style name="Theme.MenuAppOwner" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.MenuAppOwner" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/red_primary</item>
         <item name="colorPrimaryVariant">@color/red_dark</item>
         <item name="colorOnPrimary">@color/white</item>

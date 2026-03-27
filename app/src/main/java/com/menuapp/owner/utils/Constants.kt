@@ -2,7 +2,7 @@ package com.menuapp.owner.utils
 
 object Constants {
     // ⚠️ CHANGE THIS to your PC's local IP address (e.g., "http://192.168.1.100:8000/")
-    const val BASE_URL = "http://192.168.1.3:8000/"
+    const val BASE_URL = "http://10.23.78.103:8000/"
 
     const val PREFS_NAME = "MenuAppPrefs"
     const val TOKEN_KEY = "auth_token"

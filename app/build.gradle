@@ -32,6 +32,10 @@ android {
         jvmTarget = '1.8'
     }
 
+    tasks.withType(JavaCompile) {
+        options.compilerArgs << "-Xlint:-options"
+    }
+
     buildFeatures {
         viewBinding true
     }

@@ -19,7 +19,20 @@
         <action android:id="@+id/action_login_to_registerStep1" app:destination="@id/registerStep1Fragment"/>
     </fragment>
 
-    <fragment android:id="@+id/forgotPasswordFragment" android:name="com.menuapp.owner.ui.auth.ForgotPasswordFragment" android:label="Forgot Password"/>
+    <fragment android:id="@+id/forgotPasswordFragment" android:name="com.menuapp.owner.ui.auth.ForgotPasswordFragment" android:label="Forgot Password">
+        <action android:id="@+id/action_forgotPassword_to_verifyOTP" app:destination="@id/verifyOTPFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/verifyOTPFragment" android:name="com.menuapp.owner.ui.auth.VerifyOTPFragment" android:label="Verify OTP">
+        <argument android:name="email" app:argType="string"/>
+        <action android:id="@+id/action_verifyOTP_to_resetPassword" app:destination="@id/resetPasswordFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/resetPasswordFragment" android:name="com.menuapp.owner.ui.auth.ResetPasswordFragment" android:label="Reset Password">
+        <argument android:name="email" app:argType="string"/>
+        <argument android:name="otp" app:argType="string"/>
+        <action android:id="@+id/action_resetPassword_to_login" app:destination="@id/loginFragment" app:popUpTo="@id/welcomeFragment" app:popUpToInclusive="false"/>
+    </fragment>
 
     <fragment android:id="@+id/registerStep1Fragment" android:name="com.menuapp.owner.ui.auth.RegisterStep1Fragment" android:label="Register Step 1">
         <action android:id="@+id/action_registerStep1_to_registerStep2" app:destination="@id/registerStep2Fragment"/>
@@ -95,7 +108,9 @@
 
     <fragment android:id="@+id/popularDishesFragment" android:name="com.menuapp.owner.ui.dashboard.PopularDishesFragment" android:label="Popular Dishes"/>
     <fragment android:id="@+id/peakHoursFragment" android:name="com.menuapp.owner.ui.dashboard.PeakHoursFragment" android:label="Peak Hours"/>
-    <fragment android:id="@+id/aiRecommendationsFragment" android:name="com.menuapp.owner.ui.dashboard.AIRecommendationsFragment" android:label="AI Insights"/>
+    <fragment android:id="@+id/aiRecommendationsFragment" android:name="com.menuapp.owner.ui.dashboard.AIRecommendationsFragment" android:label="AI Insights">
+        <action android:id="@+id/action_aiRecommendations_to_addMenuItem" app:destination="@id/addMenuItemFragment"/>
+    </fragment>
 
     <fragment android:id="@+id/settingsFragment" android:name="com.menuapp.owner.ui.dashboard.SettingsFragment" android:label="Settings">
         <action android:id="@+id/action_settings_to_profile" app:destination="@id/restaurantProfileFragment"/>

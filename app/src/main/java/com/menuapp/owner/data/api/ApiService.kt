@@ -18,6 +18,9 @@ interface ApiService {
     @POST("api/auth/forgot-password/")
     suspend fun forgotPassword(@Body body: Map<String, String>): Response<MessageResponse>
 
+    @POST("api/auth/verify-otp/")
+    suspend fun verifyOTP(@Body body: Map<String, String>): Response<MessageResponse>
+
     @POST("api/auth/reset-password/")
     suspend fun resetPassword(@Body body: Map<String, String>): Response<MessageResponse>
 
@@ -145,7 +148,52 @@ interface ApiService {
     @GET("api/analytics/peak-hours/")
     suspend fun getPeakHours(@Header("Authorization") token: String): Response<PeakHoursResponse>
 
+    @GET("api/analytics/insights/")
+    suspend fun getAIInsights(@Header("Authorization") token: String): Response<AIInsightsResponse>
+
+    @POST("api/ai/update-price/{id}/")
+    suspend fun updateItemPrice(
+        @Header("Authorization") token: String,
+        @Path("id") id: Int,
+        @Body body: Map<String, @JvmSuppressWildcards Any>
+    ): Response<Map<String, Any>>
+
+    @POST("api/ai/create-combo/")
+    suspend fun createCombo(
+        @Header("Authorization") token: String,
+        @Body body: Map<String, @JvmSuppressWildcards Any>
+    ): Response<Map<String, Any>>
+
+    @POST("api/ai/apply-promotion/{id}/")
+    suspend fun applyPromotion(
+        @Header("Authorization") token: String,
+        @Path("id") id: Int,
+        @Body body: Map<String, @JvmSuppressWildcards Any>
+    ): Response<Map<String, Any>>
+
     // ─── QR CODE ────────────────────────────
     @GET("api/qr/generate/")
     suspend fun generateQR(@Header("Authorization") token: String): Response<QRResponse>
+
+    // ─── NOTIFICATIONS ─────────────────────
+    @GET("api/notifications/")
+    suspend fun getNotifications(@Header("Authorization") token: String): Response<List<OwnerNotification>>
+
+    @POST("api/notifications/")
+    suspend fun notificationAction(
+        @Header("Authorization") token: String,
+        @Body body: Map<String, String>
+    ): Response<MessageResponse>
+
+    @DELETE("api/notifications/{id}/")
+    suspend fun deleteNotification(
+        @Header("Authorization") token: String,
+        @Path("id") id: Int
+    ): Response<Unit>
+
+    @GET("api/notifications/settings/")
+    suspend fun getNotificationSettings(@Header("Authorization") token: String): Response<NotificationSetting>
+
+    @POST("api/notifications/settings/")
+    suspend fun updateNotificationSettings(@Header("Authorization") token: String, @Body settings: Map<String, Boolean>): Response<Unit>
 }

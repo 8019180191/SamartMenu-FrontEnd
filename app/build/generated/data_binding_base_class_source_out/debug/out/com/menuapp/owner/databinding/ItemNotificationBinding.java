@@ -4,6 +4,7 @@ package com.menuapp.owner.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -20,6 +21,9 @@ public final class ItemNotificationBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final ImageButton btnDelete;
+
+  @NonNull
   public final TextView tvBody;
 
   @NonNull
@@ -34,10 +38,11 @@ public final class ItemNotificationBinding implements ViewBinding {
   @NonNull
   public final View viewUnread;
 
-  private ItemNotificationBinding(@NonNull LinearLayout rootView, @NonNull TextView tvBody,
-      @NonNull TextView tvIcon, @NonNull TextView tvTime, @NonNull TextView tvTitle,
-      @NonNull View viewUnread) {
+  private ItemNotificationBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnDelete,
+      @NonNull TextView tvBody, @NonNull TextView tvIcon, @NonNull TextView tvTime,
+      @NonNull TextView tvTitle, @NonNull View viewUnread) {
     this.rootView = rootView;
+    this.btnDelete = btnDelete;
     this.tvBody = tvBody;
     this.tvIcon = tvIcon;
     this.tvTime = tvTime;
@@ -72,6 +77,12 @@ public final class ItemNotificationBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_delete;
+      ImageButton btnDelete = ViewBindings.findChildViewById(rootView, id);
+      if (btnDelete == null) {
+        break missingId;
+      }
+
       id = R.id.tv_body;
       TextView tvBody = ViewBindings.findChildViewById(rootView, id);
       if (tvBody == null) {
@@ -102,8 +113,8 @@ public final class ItemNotificationBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemNotificationBinding((LinearLayout) rootView, tvBody, tvIcon, tvTime, tvTitle,
-          viewUnread);
+      return new ItemNotificationBinding((LinearLayout) rootView, btnDelete, tvBody, tvIcon, tvTime,
+          tvTitle, viewUnread);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

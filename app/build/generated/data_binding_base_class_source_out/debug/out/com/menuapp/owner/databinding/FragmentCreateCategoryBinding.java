@@ -30,6 +30,9 @@ public final class FragmentCreateCategoryBinding implements ViewBinding {
   public final Button btnCreate;
 
   @NonNull
+  public final Button btnDelete;
+
+  @NonNull
   public final ChipGroup chipGroupIcons;
 
   @NonNull
@@ -39,11 +42,12 @@ public final class FragmentCreateCategoryBinding implements ViewBinding {
   public final TextView tvTitle;
 
   private FragmentCreateCategoryBinding(@NonNull ScrollView rootView, @NonNull ImageButton btnBack,
-      @NonNull Button btnCreate, @NonNull ChipGroup chipGroupIcons,
+      @NonNull Button btnCreate, @NonNull Button btnDelete, @NonNull ChipGroup chipGroupIcons,
       @NonNull EditText etCategoryName, @NonNull TextView tvTitle) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnCreate = btnCreate;
+    this.btnDelete = btnDelete;
     this.chipGroupIcons = chipGroupIcons;
     this.etCategoryName = etCategoryName;
     this.tvTitle = tvTitle;
@@ -88,6 +92,12 @@ public final class FragmentCreateCategoryBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btn_delete;
+      Button btnDelete = ViewBindings.findChildViewById(rootView, id);
+      if (btnDelete == null) {
+        break missingId;
+      }
+
       id = R.id.chip_group_icons;
       ChipGroup chipGroupIcons = ViewBindings.findChildViewById(rootView, id);
       if (chipGroupIcons == null) {
@@ -106,7 +116,7 @@ public final class FragmentCreateCategoryBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentCreateCategoryBinding((ScrollView) rootView, btnBack, btnCreate,
+      return new FragmentCreateCategoryBinding((ScrollView) rootView, btnBack, btnCreate, btnDelete,
           chipGroupIcons, etCategoryName, tvTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);

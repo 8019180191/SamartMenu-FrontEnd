@@ -32,6 +32,9 @@ public final class ItemMenuItemBinding implements ViewBinding {
   public final Switch switchAvailable;
 
   @NonNull
+  public final TextView tvDiscountTag;
+
+  @NonNull
   public final TextView tvItemCategory;
 
   @NonNull
@@ -40,17 +43,23 @@ public final class ItemMenuItemBinding implements ViewBinding {
   @NonNull
   public final TextView tvItemPrice;
 
+  @NonNull
+  public final TextView tvOriginalPrice;
+
   private ItemMenuItemBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnDelete,
       @NonNull ImageView ivItemImage, @NonNull Switch switchAvailable,
-      @NonNull TextView tvItemCategory, @NonNull TextView tvItemName,
-      @NonNull TextView tvItemPrice) {
+      @NonNull TextView tvDiscountTag, @NonNull TextView tvItemCategory,
+      @NonNull TextView tvItemName, @NonNull TextView tvItemPrice,
+      @NonNull TextView tvOriginalPrice) {
     this.rootView = rootView;
     this.btnDelete = btnDelete;
     this.ivItemImage = ivItemImage;
     this.switchAvailable = switchAvailable;
+    this.tvDiscountTag = tvDiscountTag;
     this.tvItemCategory = tvItemCategory;
     this.tvItemName = tvItemName;
     this.tvItemPrice = tvItemPrice;
+    this.tvOriginalPrice = tvOriginalPrice;
   }
 
   @Override
@@ -98,6 +107,12 @@ public final class ItemMenuItemBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_discount_tag;
+      TextView tvDiscountTag = ViewBindings.findChildViewById(rootView, id);
+      if (tvDiscountTag == null) {
+        break missingId;
+      }
+
       id = R.id.tv_item_category;
       TextView tvItemCategory = ViewBindings.findChildViewById(rootView, id);
       if (tvItemCategory == null) {
@@ -116,8 +131,14 @@ public final class ItemMenuItemBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_original_price;
+      TextView tvOriginalPrice = ViewBindings.findChildViewById(rootView, id);
+      if (tvOriginalPrice == null) {
+        break missingId;
+      }
+
       return new ItemMenuItemBinding((LinearLayout) rootView, btnDelete, ivItemImage,
-          switchAvailable, tvItemCategory, tvItemName, tvItemPrice);
+          switchAvailable, tvDiscountTag, tvItemCategory, tvItemName, tvItemPrice, tvOriginalPrice);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

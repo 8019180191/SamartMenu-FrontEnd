@@ -75,8 +75,11 @@ data class MenuItem(
     @SerializedName("is_available") val isAvailable: Boolean = true,
     @SerializedName("prep_time") val prepTime: String = "15 mins",
     @SerializedName("spice_level") val spiceLevel: String = "Medium",
+    val state: String = "Solids",
     val tags: List<String> = emptyList(),
-    @SerializedName("is_popular") val isPopular: Boolean = false
+    @SerializedName("is_popular") val isPopular: Boolean = false,
+    @SerializedName("discount_price") val discountPrice: Double? = null,
+    @SerializedName("discount_until") val discountUntil: String? = null
 )
 
 // Order
@@ -143,3 +146,34 @@ data class ChangePasswordRequest(
 
 // Generic message response
 data class MessageResponse(val message: String?, val error: String?)
+
+// AI Insights
+data class AIInsight(
+    val type: String,
+    val title: String,
+    val impact: String,
+    val description: String,
+    val aiSuggestion: String,
+    val actionLabel: String,
+    val data: Map<String, Any?>? = null
+)
+
+data class AIInsightsResponse(val insights: List<AIInsight>)
+
+// Notifications
+data class OwnerNotification(
+    val id: Int,
+    @SerializedName("notification_type") val notificationType: String = "",
+    val icon: String = "🔔",
+    val title: String = "",
+    val body: String = "",
+    @SerializedName("is_read") val isRead: Boolean = false,
+    @SerializedName("created_at") val createdAt: String = ""
+)
+
+data class NotificationSetting(
+    @SerializedName("new_order_alerts") val newOrderAlerts: Boolean,
+    @SerializedName("order_status_updates") val orderStatusUpdates: Boolean,
+    @SerializedName("daily_sales_summary") val dailySalesSummary: Boolean,
+    @SerializedName("ai_suggestions") val aiSuggestions: Boolean
+)

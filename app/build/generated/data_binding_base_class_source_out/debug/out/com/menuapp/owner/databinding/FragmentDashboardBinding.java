@@ -13,7 +13,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
-import com.google.android.material.materialswitch.MaterialSwitch;
 import com.menuapp.owner.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -51,9 +50,6 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final ProgressBar progressBar;
 
   @NonNull
-  public final MaterialSwitch switchRestaurantStatus;
-
-  @NonNull
   public final TextView tvActiveOrders;
 
   @NonNull
@@ -66,9 +62,6 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final TextView tvRevenue;
 
   @NonNull
-  public final TextView tvStatusLabel;
-
-  @NonNull
   public final TextView tvTotalOrders;
 
   @NonNull
@@ -79,10 +72,9 @@ public final class FragmentDashboardBinding implements ViewBinding {
       @NonNull LinearLayout cardAnalytics, @NonNull LinearLayout cardMenu,
       @NonNull LinearLayout cardOrders, @NonNull LinearLayout cardQr,
       @NonNull LinearLayout cardSettings, @NonNull ImageView ivProfile,
-      @NonNull ProgressBar progressBar, @NonNull MaterialSwitch switchRestaurantStatus,
-      @NonNull TextView tvActiveOrders, @NonNull TextView tvOwnerName,
-      @NonNull TextView tvRestaurantName, @NonNull TextView tvRevenue,
-      @NonNull TextView tvStatusLabel, @NonNull TextView tvTotalOrders,
+      @NonNull ProgressBar progressBar, @NonNull TextView tvActiveOrders,
+      @NonNull TextView tvOwnerName, @NonNull TextView tvRestaurantName,
+      @NonNull TextView tvRevenue, @NonNull TextView tvTotalOrders,
       @NonNull TextView tvTrendingDish) {
     this.rootView = rootView;
     this.btnNotifications = btnNotifications;
@@ -94,12 +86,10 @@ public final class FragmentDashboardBinding implements ViewBinding {
     this.cardSettings = cardSettings;
     this.ivProfile = ivProfile;
     this.progressBar = progressBar;
-    this.switchRestaurantStatus = switchRestaurantStatus;
     this.tvActiveOrders = tvActiveOrders;
     this.tvOwnerName = tvOwnerName;
     this.tvRestaurantName = tvRestaurantName;
     this.tvRevenue = tvRevenue;
-    this.tvStatusLabel = tvStatusLabel;
     this.tvTotalOrders = tvTotalOrders;
     this.tvTrendingDish = tvTrendingDish;
   }
@@ -185,12 +175,6 @@ public final class FragmentDashboardBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.switch_restaurant_status;
-      MaterialSwitch switchRestaurantStatus = ViewBindings.findChildViewById(rootView, id);
-      if (switchRestaurantStatus == null) {
-        break missingId;
-      }
-
       id = R.id.tv_active_orders;
       TextView tvActiveOrders = ViewBindings.findChildViewById(rootView, id);
       if (tvActiveOrders == null) {
@@ -215,12 +199,6 @@ public final class FragmentDashboardBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tv_status_label;
-      TextView tvStatusLabel = ViewBindings.findChildViewById(rootView, id);
-      if (tvStatusLabel == null) {
-        break missingId;
-      }
-
       id = R.id.tv_total_orders;
       TextView tvTotalOrders = ViewBindings.findChildViewById(rootView, id);
       if (tvTotalOrders == null) {
@@ -235,8 +213,7 @@ public final class FragmentDashboardBinding implements ViewBinding {
 
       return new FragmentDashboardBinding((LinearLayout) rootView, btnNotifications, cardAi,
           cardAnalytics, cardMenu, cardOrders, cardQr, cardSettings, ivProfile, progressBar,
-          switchRestaurantStatus, tvActiveOrders, tvOwnerName, tvRestaurantName, tvRevenue,
-          tvStatusLabel, tvTotalOrders, tvTrendingDish);
+          tvActiveOrders, tvOwnerName, tvRestaurantName, tvRevenue, tvTotalOrders, tvTrendingDish);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

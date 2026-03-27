@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="spice_levels">
+        <item>Sweet</item>
+        <item>Very Sweet</item>
         <item>Mild</item>
         <item>Medium</item>
         <item>Hot</item>
         <item>Extra Hot</item>
+    </string-array>
+
+    <string-array name="item_states">
+        <item>Solids</item>
+        <item>Liquids</item>
+        <item>Semi-Solid</item>
     </string-array>
 </resources>

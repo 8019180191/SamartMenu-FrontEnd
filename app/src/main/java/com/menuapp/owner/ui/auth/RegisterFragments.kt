@@ -1,6 +1,7 @@
 package com.menuapp.owner.ui.auth
 
 import android.os.Bundle
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,6 +34,10 @@ class RegisterStep1Fragment : Fragment() {
                 Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            if (phone.length != 10) {
+                Toast.makeText(requireContext(), "Phone number must be exactly 10 digits", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 Toast.makeText(requireContext(), "Enter a valid email", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -59,14 +64,24 @@ class RegisterStep2Fragment : Fragment() {
 
     override fun onViewCreated(v: View, s: Bundle?) {
         super.onViewCreated(v, s)
+        
+        val types = arrayOf("Indian", "Chinese", "Italian", "Fast Food", "Cafe", "Bakery", "Fine Dining", "Bar/Bistro", "Other")
+        val adapter = android.widget.ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, types)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        b.spinnerRestaurantType.adapter = adapter
+
         b.btnBack.setOnClickListener { findNavController().navigateUp() }
         b.btnNext.setOnClickListener {
             val restName = b.etRestaurantName.text.toString().trim()
-            val restType = b.etRestaurantType.text.toString().trim().ifEmpty { "Restaurant" }
+            val restType = b.spinnerRestaurantType.selectedItem.toString()
             val address = b.etAddress.text.toString().trim()
             val tableCount = b.etTableCount.text.toString().toIntOrNull() ?: 10
             if (restName.isEmpty() || address.isEmpty()) {
                 Toast.makeText(requireContext(), "Restaurant name and address are required", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (tableCount > 50 || tableCount < 1) {
+                Toast.makeText(requireContext(), "Number of tables must be between 1 and 50", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val bundle = Bundle(arguments).apply {
@@ -95,11 +110,25 @@ class RegisterStep3Fragment : Fragment() {
         val repo = AppRepository(requireContext())
         b.btnBack.setOnClickListener { findNavController().navigateUp() }
 
+        fun togglePasswordVisibility(et: android.widget.EditText, btn: android.widget.ImageButton) {
+            val isVisible = et.inputType == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            et.inputType = if (isVisible)
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            else
+                InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            et.setSelection(et.text.length)
+            btn.setImageResource(if (isVisible) R.drawable.ic_visibility_off else R.drawable.ic_visibility)
+        }
+
+        b.togglePassword.setOnClickListener { togglePasswordVisibility(b.etPassword, b.togglePassword) }
+        b.toggleConfirmPassword.setOnClickListener { togglePasswordVisibility(b.etConfirmPassword, b.toggleConfirmPassword) }
+
         b.btnCreateAccount.setOnClickListener {
             val pw = b.etPassword.text.toString()
             val confirm = b.etConfirmPassword.text.toString()
-            if (pw.length < 6) {
-                Toast.makeText(requireContext(), "Password must be at least 6 characters", Toast.LENGTH_SHORT).show()
+            val passwordPattern = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!.?])(?=\\S+$).{8,}$".toRegex()
+            if (!passwordPattern.matches(pw)) {
+                Toast.makeText(requireContext(), "Password must be 8+ characters with uppercase, lowercase, number & symbol", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
             if (pw != confirm) {
@@ -133,8 +162,12 @@ class RegisterStep3Fragment : Fragment() {
                         repo.saveOwnerInfo(body.owner, null)
                         findNavController().navigate(R.id.action_registerStep3_to_accountSuccess)
                     } else {
-                        val errBody = resp.errorBody()?.string() ?: "Registration failed"
-                        Toast.makeText(requireContext(), errBody, Toast.LENGTH_LONG).show()
+                    val errBody = resp.errorBody()?.string() ?: "Registration failed"
+                    val cleanError = try {
+                        val json = com.google.gson.Gson().fromJson(errBody, com.google.gson.JsonObject::class.java)
+                        json.get("error")?.asString ?: errBody
+                    } catch (e: Exception) { errBody }
+                    Toast.makeText(requireContext(), cleanError, Toast.LENGTH_LONG).show()
                     }
                 } catch (e: Exception) {
                     Toast.makeText(requireContext(), "Network error: ${e.message}", Toast.LENGTH_LONG).show()

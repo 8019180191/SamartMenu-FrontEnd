@@ -28,6 +28,9 @@ public final class FragmentNotificationSettingsBinding implements ViewBinding {
   public final Button btnSave;
 
   @NonNull
+  public final Switch switchAiSuggestions;
+
+  @NonNull
   public final Switch switchDailySummary;
 
   @NonNull
@@ -37,11 +40,13 @@ public final class FragmentNotificationSettingsBinding implements ViewBinding {
   public final Switch switchStatusUpdate;
 
   private FragmentNotificationSettingsBinding(@NonNull LinearLayout rootView,
-      @NonNull ImageButton btnBack, @NonNull Button btnSave, @NonNull Switch switchDailySummary,
-      @NonNull Switch switchNewOrder, @NonNull Switch switchStatusUpdate) {
+      @NonNull ImageButton btnBack, @NonNull Button btnSave, @NonNull Switch switchAiSuggestions,
+      @NonNull Switch switchDailySummary, @NonNull Switch switchNewOrder,
+      @NonNull Switch switchStatusUpdate) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnSave = btnSave;
+    this.switchAiSuggestions = switchAiSuggestions;
     this.switchDailySummary = switchDailySummary;
     this.switchNewOrder = switchNewOrder;
     this.switchStatusUpdate = switchStatusUpdate;
@@ -86,6 +91,12 @@ public final class FragmentNotificationSettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.switch_ai_suggestions;
+      Switch switchAiSuggestions = ViewBindings.findChildViewById(rootView, id);
+      if (switchAiSuggestions == null) {
+        break missingId;
+      }
+
       id = R.id.switch_daily_summary;
       Switch switchDailySummary = ViewBindings.findChildViewById(rootView, id);
       if (switchDailySummary == null) {
@@ -105,7 +116,7 @@ public final class FragmentNotificationSettingsBinding implements ViewBinding {
       }
 
       return new FragmentNotificationSettingsBinding((LinearLayout) rootView, btnBack, btnSave,
-          switchDailySummary, switchNewOrder, switchStatusUpdate);
+          switchAiSuggestions, switchDailySummary, switchNewOrder, switchStatusUpdate);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

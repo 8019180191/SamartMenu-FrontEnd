@@ -27,17 +27,6 @@
             </LinearLayout>
 
             <!-- Restaurant Status Toggle -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical"
-                android:paddingHorizontal="20dp" android:layout_marginBottom="8dp">
-                <TextView android:id="@+id/tv_status_label" android:text="Restaurant is LIVE"
-                    android:textSize="14sp" android:textStyle="bold" android:textColor="@color/gray_700"
-                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switch_restaurant_status" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:text="" android:textOn="" android:textOff=""
-                    app:showText="false" app:useMaterialThemeColors="true"/>
-            </LinearLayout>
 
             <!-- Stats Row -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -149,7 +138,7 @@
                     android:background="@drawable/bg_dash_card_white" android:padding="12dp">
                     <TextView android:text="✨" android:textSize="28sp" android:textAlignment="center"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:text="AI Insights" android:textSize="14sp" android:textStyle="bold"
+                    <TextView android:text="Suggestions" android:textSize="14sp" android:textStyle="bold"
                         android:textColor="@color/gray_900" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                     <TextView android:text="Smart tips" android:textSize="10sp"
                         android:textColor="@color/gray_500" android:layout_width="wrap_content" android:layout_height="wrap_content"/>

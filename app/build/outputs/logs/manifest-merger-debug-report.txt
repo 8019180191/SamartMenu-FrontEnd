@@ -138,9 +138,9 @@ MERGED from [de.hdodenhof:circleimageview:3.1.0] C:\Users\siddh\.gradle\caches\t
 	android:label
 		ADDED from C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:13:9-41
 	android:roundIcon
-		ADDED from C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:14:9-54
+		ADDED from C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:14:9-44
 	android:icon
-		ADDED from C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:12:9-43
+		ADDED from C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:12:9-39
 	android:allowBackup
 		ADDED from C:\Users\siddh\OneDrive\Desktop\Siddu Project\MenuAppOwner\app\src\main\AndroidManifest.xml:11:9-35
 	android:theme
