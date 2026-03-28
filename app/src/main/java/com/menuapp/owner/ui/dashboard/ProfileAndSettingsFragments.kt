@@ -18,8 +18,11 @@ import com.menuapp.owner.data.repository.AppRepository
 import com.menuapp.owner.databinding.FragmentChangePasswordBinding
 import com.menuapp.owner.databinding.FragmentEditRestaurantBinding
 import com.menuapp.owner.databinding.FragmentNotificationSettingsBinding
+import com.menuapp.owner.databinding.FragmentPaymentConfirmationBinding
+import com.menuapp.owner.databinding.FragmentPaymentMethodsBinding
 import com.menuapp.owner.databinding.FragmentRestaurantProfileBinding
 import com.menuapp.owner.databinding.FragmentSettingsBinding
+import com.menuapp.owner.databinding.FragmentSubscriptionPlansBinding
 import kotlinx.coroutines.launch
 
 // ─────────────── RESTAURANT PROFILE ──────────────────
@@ -185,6 +188,7 @@ class SettingsFragment : Fragment() {
         b.menuChangePassword.setOnClickListener { findNavController().navigate(R.id.action_settings_to_changePassword) }
         b.menuNotifications.setOnClickListener { findNavController().navigate(R.id.action_settings_to_notifications) }
         b.menuQr.setOnClickListener { findNavController().navigate(R.id.action_settings_to_generateQr) }
+        b.menuSubscription.setOnClickListener { findNavController().navigate(R.id.action_settings_to_subscriptionPlans) }
         b.btnLogout.setOnClickListener { logout() }
         b.tvVersion.text = "Version 1.0.0"
         b.tvOwnerName.text = repo.getOwnerName()
@@ -300,5 +304,83 @@ class NotificationSettingsFragment : Fragment() {
             }
         }
     }
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+
+// ─────────────── SUBSCRIPTION PLANS ─────────────────
+class SubscriptionPlansFragment : Fragment() {
+    private var _b: FragmentSubscriptionPlansBinding? = null
+    private val b get() = _b!!
+
+    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
+        FragmentSubscriptionPlansBinding.inflate(i, c, false).also { _b = it }.root
+
+    override fun onViewCreated(v: View, s: Bundle?) {
+        super.onViewCreated(v, s)
+        b.btnBack.setOnClickListener { findNavController().navigateUp() }
+        
+        b.btnChooseBasic.setOnClickListener { navigateToPayment("Basic", "₹499") }
+        b.btnChoosePremium.setOnClickListener { navigateToPayment("Premium", "₹999") }
+        b.btnChooseEnterprise.setOnClickListener { navigateToPayment("Enterprise", "₹1999") }
+    }
+
+    private fun navigateToPayment(plan: String, price: String) {
+        val bundle = Bundle().apply {
+            putString("planName", plan)
+            putString("price", price)
+        }
+        findNavController().navigate(R.id.action_plans_to_paymentMethods, bundle)
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+
+// ─────────────── PAYMENT METHODS ───────────────────
+class PaymentMethodsFragment : Fragment() {
+    private var _b: FragmentPaymentMethodsBinding? = null
+    private val b get() = _b!!
+
+    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
+        FragmentPaymentMethodsBinding.inflate(i, c, false).also { _b = it }.root
+
+    override fun onViewCreated(v: View, s: Bundle?) {
+        super.onViewCreated(v, s)
+        val plan = arguments?.getString("planName") ?: "Premium"
+        val price = arguments?.getString("price") ?: "₹999"
+        
+        b.tvOrderSummary.text = "Plan: $plan ($price/month)"
+        b.btnBack.setOnClickListener { findNavController().navigateUp() }
+        
+        b.methodUpi.setOnClickListener { b.rbUpi.isChecked = true; b.rbCard.isChecked = false; b.rbNb.isChecked = false }
+        b.methodCard.setOnClickListener { b.rbUpi.isChecked = false; b.rbCard.isChecked = true; b.rbNb.isChecked = false }
+        b.methodNb.setOnClickListener { b.rbUpi.isChecked = false; b.rbCard.isChecked = false; b.rbNb.isChecked = true }
+
+        b.btnPay.setOnClickListener {
+            b.btnPay.isEnabled = false
+            b.btnPay.text = "Processing..."
+            v.postDelayed({
+                findNavController().navigate(R.id.action_paymentMethods_to_confirmation)
+            }, 1500)
+        }
+    }
+
+    override fun onDestroyView() { super.onDestroyView(); _b = null }
+}
+
+// ─────────────── PAYMENT CONFIRMATION ──────────────
+class PaymentConfirmationFragment : Fragment() {
+    private var _b: FragmentPaymentConfirmationBinding? = null
+    private val b get() = _b!!
+
+    override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?) =
+        FragmentPaymentConfirmationBinding.inflate(i, c, false).also { _b = it }.root
+
+    override fun onViewCreated(v: View, s: Bundle?) {
+        super.onViewCreated(v, s)
+        b.btnDone.setOnClickListener {
+            findNavController().popBackStack(R.id.settingsFragment, false)
+        }
+    }
+
     override fun onDestroyView() { super.onDestroyView(); _b = null }
 }

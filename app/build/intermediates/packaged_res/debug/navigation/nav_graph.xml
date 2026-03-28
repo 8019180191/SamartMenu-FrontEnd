@@ -117,10 +117,24 @@
         <action android:id="@+id/action_settings_to_changePassword" app:destination="@id/changePasswordFragment"/>
         <action android:id="@+id/action_settings_to_notifications" app:destination="@id/notificationSettingsFragment"/>
         <action android:id="@+id/action_settings_to_generateQr" app:destination="@id/generateQRFragment"/>
+        <action android:id="@+id/action_settings_to_subscriptionPlans" app:destination="@id/subscriptionPlansFragment"/>
         <action android:id="@+id/action_settings_to_welcome" app:destination="@id/welcomeFragment" app:popUpTo="@id/dashboardFragment" app:popUpToInclusive="true"/>
     </fragment>
 
+    <fragment android:id="@+id/subscriptionPlansFragment" android:name="com.menuapp.owner.ui.dashboard.SubscriptionPlansFragment" android:label="Subscription Plans">
+        <action android:id="@+id/action_plans_to_paymentMethods" app:destination="@id/paymentMethodsFragment"/>
+    </fragment>
+
+    <fragment android:id="@+id/paymentMethodsFragment" android:name="com.menuapp.owner.ui.dashboard.PaymentMethodsFragment" android:label="Payment Methods">
+        <argument android:name="planName" app:argType="string"/>
+        <argument android:name="price" app:argType="string"/>
+        <action android:id="@+id/action_paymentMethods_to_confirmation" app:destination="@id/paymentConfirmationFragment" app:popUpTo="@id/settingsFragment" app:popUpToInclusive="false"/>
+    </fragment>
+
+    <fragment android:id="@+id/paymentConfirmationFragment" android:name="com.menuapp.owner.ui.dashboard.PaymentConfirmationFragment" android:label="Success"/>
+
     <fragment android:id="@+id/changePasswordFragment" android:name="com.menuapp.owner.ui.dashboard.ChangePasswordFragment" android:label="Change Password"/>
+
 
     <!-- Notification SETTINGS page (accessible from Settings menu only) -->
     <fragment android:id="@+id/notificationSettingsFragment" android:name="com.menuapp.owner.ui.dashboard.NotificationSettingsFragment" android:label="Notification Settings"/>

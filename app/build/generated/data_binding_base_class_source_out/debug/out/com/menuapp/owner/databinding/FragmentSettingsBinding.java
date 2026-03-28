@@ -40,6 +40,9 @@ public final class FragmentSettingsBinding implements ViewBinding {
   public final LinearLayout menuQr;
 
   @NonNull
+  public final LinearLayout menuSubscription;
+
+  @NonNull
   public final TextView tvOwnerName;
 
   @NonNull
@@ -51,8 +54,9 @@ public final class FragmentSettingsBinding implements ViewBinding {
   private FragmentSettingsBinding(@NonNull LinearLayout rootView, @NonNull ImageButton btnBack,
       @NonNull Button btnLogout, @NonNull LinearLayout menuChangePassword,
       @NonNull LinearLayout menuNotifications, @NonNull LinearLayout menuProfile,
-      @NonNull LinearLayout menuQr, @NonNull TextView tvOwnerName,
-      @NonNull TextView tvRestaurantName, @NonNull TextView tvVersion) {
+      @NonNull LinearLayout menuQr, @NonNull LinearLayout menuSubscription,
+      @NonNull TextView tvOwnerName, @NonNull TextView tvRestaurantName,
+      @NonNull TextView tvVersion) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnLogout = btnLogout;
@@ -60,6 +64,7 @@ public final class FragmentSettingsBinding implements ViewBinding {
     this.menuNotifications = menuNotifications;
     this.menuProfile = menuProfile;
     this.menuQr = menuQr;
+    this.menuSubscription = menuSubscription;
     this.tvOwnerName = tvOwnerName;
     this.tvRestaurantName = tvRestaurantName;
     this.tvVersion = tvVersion;
@@ -128,6 +133,12 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.menu_subscription;
+      LinearLayout menuSubscription = ViewBindings.findChildViewById(rootView, id);
+      if (menuSubscription == null) {
+        break missingId;
+      }
+
       id = R.id.tv_owner_name;
       TextView tvOwnerName = ViewBindings.findChildViewById(rootView, id);
       if (tvOwnerName == null) {
@@ -147,8 +158,8 @@ public final class FragmentSettingsBinding implements ViewBinding {
       }
 
       return new FragmentSettingsBinding((LinearLayout) rootView, btnBack, btnLogout,
-          menuChangePassword, menuNotifications, menuProfile, menuQr, tvOwnerName, tvRestaurantName,
-          tvVersion);
+          menuChangePassword, menuNotifications, menuProfile, menuQr, menuSubscription, tvOwnerName,
+          tvRestaurantName, tvVersion);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

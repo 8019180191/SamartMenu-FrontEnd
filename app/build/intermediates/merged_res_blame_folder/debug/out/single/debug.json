@@ -4,64 +4,32 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_person.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_back.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_back.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_restaurant_profile.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_restaurant_profile.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\menu_bottom_nav_menu.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\menu\\bottom_nav_menu.xml"
+        "merged": "com.menuapp.owner.app-merged_res-55:/layout_fragment_subscription_plans.xml.flat",
+        "source": "com.menuapp.owner.app-main-57:/layout/fragment_subscription_plans.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_generate_qr.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_generate_qr.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\color_bottom_nav_color.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\color\\bottom_nav_color.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxxhdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_home.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_home.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_menu_list.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_menu_list.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_order.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_order.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxhdpi\\ic_launcher_round.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_popular_dishes.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_popular_dishes.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_dash_card_white.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_dash_card_white.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_notifications.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_notifications.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\color_bottom_nav_color.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\color\\bottom_nav_color.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxhdpi_ic_launcher.webp.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxhdpi\\ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_dot_red.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_dot_red.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_notifications.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_notifications.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_status.xml.flat",
@@ -76,52 +44,28 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_forgot_password.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xhdpi_ic_launcher_foreground.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xhdpi\\ic_launcher_foreground.webp"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_peak_hours.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_peak_hours.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-hdpi_ic_launcher_round.webp.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-hdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-mdpi_app_logo.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-mdpi\\app_logo.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_peak_hours.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_peak_hours.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_dashboard.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_dashboard.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_circle_gray.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_circle_gray.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_visibility_off.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_visibility_off.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_circle_gray.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_circle_gray.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_welcome.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_welcome.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-mdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-mdpi\\ic_launcher.webp"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_logo3.png.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\logo3.png"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_insight_suggestion.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_insight_suggestion.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_order_history.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_order_history.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_splash.xml.flat",
@@ -138,10 +82,6 @@
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_icon_btn.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_icon_btn.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_notification_settings.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_notification_settings.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_menu_food.xml.flat",
@@ -176,12 +116,8 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-hdpi\\ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_insight_combo.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_insight_combo.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_analytics.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_analytics.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_payment_confirmation.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_payment_confirmation.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_arrow_back.xml.flat",
@@ -196,40 +132,16 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_stat_card.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_edit_restaurant.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_edit_restaurant.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-hdpi_app_logo.webp.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-hdpi\\app_logo.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_change_password.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_change_password.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_card.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_card.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_create_category.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_create_category.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxhdpi_app_logo.webp.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxhdpi\\app_logo.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_orders.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_orders.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_register_step2.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step2.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_notification.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_notification.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xhdpi_app_logo.webp.flat",
@@ -240,40 +152,12 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_input.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxhdpi\\ic_launcher_foreground.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxxhdpi\\ic_launcher.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_ai_recommendations.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_ai_recommendations.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_register_step1.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step1.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\navigation_nav_graph.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\navigation\\nav_graph.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-mdpi_ic_launcher_round.webp.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-mdpi\\ic_launcher_round.webp"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_order_detail.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_order_detail.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_note.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_note.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_verify_otp.xml.flat",
@@ -284,16 +168,8 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxxhdpi\\app_logo.webp"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_activity_main.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\activity_main.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_add.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_add.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_login.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_login.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_menu_item_detail.xml.flat",
@@ -304,28 +180,16 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\logo2.jpeg"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_discount_tag.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_discount_tag.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_settings.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_settings.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_register_step3.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step3.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_trending.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_trending.xml"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_register_step3.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step3.xml"
-    },
-    {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_menu_item.xml.flat",
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_menu_item.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xhdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xhdpi\\ic_launcher.webp"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_image_placeholder.xml.flat",
@@ -348,12 +212,8 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-hdpi\\ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_account_success.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_account_success.xml"
-    },
-    {
-        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_insight.xml.flat",
-        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_insight.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_payment_methods.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_payment_methods.xml"
     },
     {
         "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_reset_password.xml.flat",
@@ -368,7 +228,163 @@
         "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\logo1.jpeg"
     },
     {
-        "merged": "com.menuapp.owner.app-merged_res-55:/layout_fragment_register_step2.xml.flat",
-        "source": "com.menuapp.owner.app-main-57:/layout/fragment_register_step2.xml"
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_back.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_back.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\menu\\bottom_nav_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_home.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_menu_list.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_menu_list.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_order.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_popular_dishes.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_popular_dishes.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_dash_card_white.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_dash_card_white.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_dot_red.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_dot_red.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xhdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-mdpi_app_logo.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-mdpi\\app_logo.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_dashboard.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_insight_suggestion.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_insight_suggestion.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_subscription_plans.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_subscription_plans.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_order_history.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_order_history.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_notification_settings.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_notification_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_insight_combo.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_insight_combo.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_analytics.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_analytics.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_edit_restaurant.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_edit_restaurant.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_change_password.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_change_password.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_create_category.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_create_category.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_ic_orders.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\ic_orders.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_register_step2.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step2.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_notification.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_notification.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxhdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_ai_recommendations.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_ai_recommendations.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_register_step1.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_register_step1.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_order_detail.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_order_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_note.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_note.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.menuapp.owner.app-merged_res-55:/layout_fragment_payment_methods.xml.flat",
+        "source": "com.menuapp.owner.app-main-57:/layout/fragment_payment_methods.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_login.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\drawable_bg_discount_tag.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\drawable\\bg_discount_tag.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_settings.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_fragment_account_success.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\fragment_account_success.xml"
+    },
+    {
+        "merged": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-merged_res-55:\\layout_item_insight.xml.flat",
+        "source": "C:\\Users\\siddh\\.gradle\\daemon\\8.7\\com.menuapp.owner.app-main-57:\\layout\\item_insight.xml"
     }
 ]

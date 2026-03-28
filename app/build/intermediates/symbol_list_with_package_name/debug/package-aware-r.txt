@@ -3389,6 +3389,8 @@ id action_mode_bar_stub
 id action_mode_close_button
 id action_ordersList_to_orderDetail
 id action_ordersList_to_orderHistory
+id action_paymentMethods_to_confirmation
+id action_plans_to_paymentMethods
 id action_profile_to_editRestaurant
 id action_registerStep1_to_registerStep2
 id action_registerStep2_to_registerStep3
@@ -3400,6 +3402,7 @@ id action_settings_to_changePassword
 id action_settings_to_generateQr
 id action_settings_to_notifications
 id action_settings_to_profile
+id action_settings_to_subscriptionPlans
 id action_settings_to_welcome
 id action_splash_to_dashboard
 id action_splash_to_welcome
@@ -3448,11 +3451,15 @@ id btn_back
 id btn_cancel
 id btn_change
 id btn_change_password
+id btn_choose_basic
+id btn_choose_enterprise
+id btn_choose_premium
 id btn_clear_all
 id btn_copy_url
 id btn_create
 id btn_create_account
 id btn_delete
+id btn_done
 id btn_edit
 id btn_get_started
 id btn_go_to_dashboard
@@ -3462,6 +3469,7 @@ id btn_logout
 id btn_month
 id btn_next
 id btn_notifications
+id btn_pay
 id btn_peak_hours
 id btn_pick_image
 id btn_pick_logo
@@ -3712,7 +3720,11 @@ id menu_loader
 id menu_notifications
 id menu_profile
 id menu_qr
+id menu_subscription
 id message
+id method_card
+id method_nb
+id method_upi
 id middle
 id mini
 id month_grid
@@ -3801,6 +3813,8 @@ id parent_matrix
 id password_toggle
 id path
 id pathRelative
+id paymentConfirmationFragment
+id paymentMethodsFragment
 id peakHoursFragment
 id peekHeight
 id percent
@@ -3815,6 +3829,9 @@ id progress_circular
 id progress_horizontal
 id radio
 id ratio
+id rb_card
+id rb_nb
+id rb_upi
 id rectangles
 id registerStep1Fragment
 id registerStep2Fragment
@@ -3908,6 +3925,7 @@ id stop
 id stretch
 id submenuarrow
 id submit_area
+id subscriptionPlansFragment
 id supportScrollUp
 id swipe_refresh
 id switch_ai_suggestions
@@ -3995,6 +4013,7 @@ id tv_menu_url
 id tv_name
 id tv_notes
 id tv_order_id
+id tv_order_summary
 id tv_original_price
 id tv_owner_email
 id tv_owner_name
@@ -4219,6 +4238,8 @@ layout fragment_notifications
 layout fragment_order_detail
 layout fragment_order_history
 layout fragment_orders_list
+layout fragment_payment_confirmation
+layout fragment_payment_methods
 layout fragment_peak_hours
 layout fragment_popular_dishes
 layout fragment_register_step1
@@ -4229,6 +4250,7 @@ layout fragment_restaurant_profile
 layout fragment_sales_analytics
 layout fragment_settings
 layout fragment_splash
+layout fragment_subscription_plans
 layout fragment_verify_otp
 layout fragment_welcome
 layout ime_base_split_test_activity

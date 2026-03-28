@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:background="@color/white" android:padding="32dp">
+    
+    <TextView android:text="🎉" android:textSize="80sp" android:layout_marginBottom="24dp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    
+    <TextView android:text="Payment Successful!" android:textSize="24sp" android:textStyle="bold"
+        android:textColor="@color/gray_900" android:layout_marginBottom="8dp" android:textAlignment="center"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    
+    <TextView android:text="Your restaurant is now upgraded. Enjoy the new features!"
+        android:textSize="16sp" android:textColor="@color/gray_500" android:textAlignment="center"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="48dp"/>
+
+    <Button android:id="@+id/btn_done" android:text="Great, take me back!"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+        android:backgroundTint="@color/green_success" android:textColor="@color/white"
+        android:textStyle="bold" android:textSize="16sp"/>
+
+</LinearLayout>

@@ -3388,6 +3388,8 @@ int id action_mode_bar_stub 0x7f090054
 int id action_mode_close_button 0x7f090055
 int id action_ordersList_to_orderDetail 0x7f090056
 int id action_ordersList_to_orderHistory 0x7f090057
+int id action_paymentMethods_to_confirmation 0x7f0902ff
+int id action_plans_to_paymentMethods 0x7f090300
 int id action_profile_to_editRestaurant 0x7f090058
 int id action_registerStep1_to_registerStep2 0x7f090059
 int id action_registerStep2_to_registerStep3 0x7f09005a
@@ -3399,6 +3401,7 @@ int id action_settings_to_changePassword 0x7f09005f
 int id action_settings_to_generateQr 0x7f090060
 int id action_settings_to_notifications 0x7f090061
 int id action_settings_to_profile 0x7f090062
+int id action_settings_to_subscriptionPlans 0x7f090301
 int id action_settings_to_welcome 0x7f090063
 int id action_splash_to_dashboard 0x7f090064
 int id action_splash_to_welcome 0x7f090065
@@ -3447,11 +3450,15 @@ int id btn_back 0x7f09008f
 int id btn_cancel 0x7f090090
 int id btn_change 0x7f090091
 int id btn_change_password 0x7f090092
+int id btn_choose_basic 0x7f090302
+int id btn_choose_enterprise 0x7f090303
+int id btn_choose_premium 0x7f090304
 int id btn_clear_all 0x7f090093
 int id btn_copy_url 0x7f090094
 int id btn_create 0x7f090095
 int id btn_create_account 0x7f090096
 int id btn_delete 0x7f090097
+int id btn_done 0x7f090305
 int id btn_edit 0x7f090098
 int id btn_get_started 0x7f090099
 int id btn_go_to_dashboard 0x7f09009a
@@ -3461,6 +3468,7 @@ int id btn_logout 0x7f09009d
 int id btn_month 0x7f09009e
 int id btn_next 0x7f09009f
 int id btn_notifications 0x7f0900a0
+int id btn_pay 0x7f090306
 int id btn_peak_hours 0x7f0900a1
 int id btn_pick_image 0x7f0900a2
 int id btn_pick_logo 0x7f0900a3
@@ -3711,7 +3719,11 @@ int id menu_loader 0x7f090197
 int id menu_notifications 0x7f090198
 int id menu_profile 0x7f090199
 int id menu_qr 0x7f09019a
+int id menu_subscription 0x7f090307
 int id message 0x7f09019b
+int id method_card 0x7f090308
+int id method_nb 0x7f090309
+int id method_upi 0x7f09030a
 int id middle 0x7f09019c
 int id mini 0x7f09019d
 int id month_grid 0x7f09019e
@@ -3800,6 +3812,8 @@ int id parent_matrix 0x7f0901f0
 int id password_toggle 0x7f0901f1
 int id path 0x7f0901f2
 int id pathRelative 0x7f0901f3
+int id paymentConfirmationFragment 0x7f09030b
+int id paymentMethodsFragment 0x7f09030c
 int id peakHoursFragment 0x7f0901f4
 int id peekHeight 0x7f0901f5
 int id percent 0x7f0901f6
@@ -3814,6 +3828,9 @@ int id progress_circular 0x7f0901fe
 int id progress_horizontal 0x7f0901ff
 int id radio 0x7f090200
 int id ratio 0x7f090201
+int id rb_card 0x7f09030d
+int id rb_nb 0x7f09030e
+int id rb_upi 0x7f09030f
 int id rectangles 0x7f090202
 int id registerStep1Fragment 0x7f090203
 int id registerStep2Fragment 0x7f090204
@@ -3907,6 +3924,7 @@ int id stop 0x7f09025b
 int id stretch 0x7f09025c
 int id submenuarrow 0x7f09025d
 int id submit_area 0x7f09025e
+int id subscriptionPlansFragment 0x7f090310
 int id supportScrollUp 0x7f09025f
 int id swipe_refresh 0x7f090260
 int id switch_ai_suggestions 0x7f090261
@@ -3994,6 +4012,7 @@ int id tv_menu_url 0x7f0902b2
 int id tv_name 0x7f0902b3
 int id tv_notes 0x7f0902b4
 int id tv_order_id 0x7f0902b5
+int id tv_order_summary 0x7f090311
 int id tv_original_price 0x7f0902b6
 int id tv_owner_email 0x7f0902b7
 int id tv_owner_name 0x7f0902b8
@@ -4218,6 +4237,8 @@ int layout fragment_notifications 0x7f0c003b
 int layout fragment_order_detail 0x7f0c003c
 int layout fragment_order_history 0x7f0c003d
 int layout fragment_orders_list 0x7f0c003e
+int layout fragment_payment_confirmation 0x7f0c0097
+int layout fragment_payment_methods 0x7f0c0098
 int layout fragment_peak_hours 0x7f0c003f
 int layout fragment_popular_dishes 0x7f0c0040
 int layout fragment_register_step1 0x7f0c0041
@@ -4228,6 +4249,7 @@ int layout fragment_restaurant_profile 0x7f0c0045
 int layout fragment_sales_analytics 0x7f0c0046
 int layout fragment_settings 0x7f0c0047
 int layout fragment_splash 0x7f0c0048
+int layout fragment_subscription_plans 0x7f0c0099
 int layout fragment_verify_otp 0x7f0c0049
 int layout fragment_welcome 0x7f0c004a
 int layout ime_base_split_test_activity 0x7f0c004b
